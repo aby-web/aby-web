@@ -47,8 +47,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 - [ ] **B1. Let Claude edit events from this chat.** You no longer want to use `/admin`. Claude
       needs your OK, in this session, to write to the database (it was blocked once already).
       Once allowed: add, change and remove events and holidays, and start the site rebuild.
-- [x] **B2. Retreat price in the database.** Set to £825 on 9 Dec. Decide: leave £625 to £1,195, or set £825 to match
-      the retreat page. (Asked 9 Dec.)
+- [x] **B2. Retreat price in the database.** Set to £825 on 9 Dec, matching the retreat page.
 - [ ] **B3. Wording promises in the FAQ and private sessions:** "8–12 sessions" and "10–15
       sessions" (for a handstand) are promises you may not want in writing. Soften or remove.
 - [ ] **B4. "Last updated" dates** on the schedule and prices, which chatbots and Google trust.
