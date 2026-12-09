@@ -124,10 +124,10 @@ export const pages = [
   },
   {
     path: '/norfolk-retreat',
-    updated: '2026-11-20',
+    updated: '2026-12-09',
     title: 'Spring Yoga Immersion 2027 — Norfolk Yoga Retreat | Ammar Bass',
     description:
-      'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. Only 10 places.',
+      'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. One place left.',
     image: `${SITE}/images/og-norfolk-2027.jpg`,
     imageAlt: 'Ina and Ammar in triangle pose in a forest',
     ...PUBLIC,

@@ -4,6 +4,7 @@ import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import { personRef } from '../data/schema';
 import { NORFOLK_BOOKINGS_OPENED } from '../data/bookingsOpened';
+import { btn } from '../components/ui';
 
 // Spring Yoga Immersion 2027, from the pre-launch brochure (Google Drive:
 // Yoga/Retreats/Norfolk 2027). ina-ammar.webp is from the original photo; the rest are cropped from the brochure pages,
@@ -13,7 +14,10 @@ const IMG = '/images/norfolk-2027';
 const BOOK_URL = 'https://yorigam.com/book/0598a6673f16f55fa16313fc144b9453';
 
 const DESCRIPTION =
-  'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. Only 10 places.';
+  'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. One place left.';
+
+// The one place still free (December 2026). The other rooms are full.
+const LAST_SPOT = 'Last spot: 1 bed in a twin shared room with ensuite, £825';
 
 const stats = [
   ['3', 'nights away from the city'],
@@ -62,10 +66,10 @@ const house = [
 ];
 
 const rooms = [
-  { name: 'Triple', detail: '3 single beds, shared bathroom', price: '£625', unit: 'pp' },
-  { name: 'Twin', detail: '2 single beds, shared bathroom', price: '£725', unit: 'pp' },
-  { name: 'Ensuite twin', detail: 'Your own shower room · 2 rooms', price: '£825', unit: 'pp' },
-  { name: 'The Cabin', detail: 'Private garden cabin, king bed, ensuite · for 1 or 2', price: '£1,195', unit: 'for one', note: 'or £795 each for two', highlight: true },
+  { name: 'Triple', detail: '3 single beds, shared bathroom', price: '£625', unit: 'pp', full: true },
+  { name: 'Twin', detail: '2 single beds, shared bathroom', price: '£725', unit: 'pp', full: true },
+  { name: 'Ensuite twin', detail: 'Your own shower room, shared with one other guest', price: '£825', unit: 'pp', note: '1 bed left', highlight: true },
+  { name: 'The Cabin', detail: 'Private garden cabin, king bed, ensuite · for 1 or 2', price: '£1,195', unit: 'for one', full: true },
 ];
 
 const included = [
@@ -115,9 +119,9 @@ export default function NorfolkRetreat() {
               { "@type": "Person", "name": "Ammar Bass" }
             ],
             "offers": {
-              "@type": "AggregateOffer",
-              "lowPrice": "625",
-              "highPrice": "1195",
+              "@type": "Offer",
+              "name": "1 bed in a twin shared room with ensuite",
+              "price": "825",
               "priceCurrency": "GBP",
               "availability": "https://schema.org/LimitedAvailability",
               "validFrom": NORFOLK_BOOKINGS_OPENED,
@@ -149,7 +153,7 @@ export default function NorfolkRetreat() {
             {[
               ['6–9 May 2027', 'Thursday to Sunday, 3 nights', false],
               ['Norfolk, UK', '2 hours away from London', false],
-              ['Only 10 places', 'First come, first served', true],
+              ['1 place left', 'A bed in an ensuite twin', true],
             ].map(([head, sub, accent]) => (
               <div key={head} className="border-t border-[#1C1410]/70 pt-3">
                 <p className={`text-lg ${accent ? 'text-[#785E3D]' : 'text-[#1C1410]'}`}>{head}</p>
@@ -159,12 +163,18 @@ export default function NorfolkRetreat() {
           </div>
 
           <p className="text-[17px] text-[#5C4A36] leading-relaxed max-w-3xl mb-10">
-            Our next retreat brings together strong practice, workshops and home-cooked food. A small group of lovely people sharing a garden, sauna, ice bath and wood-fired hot tub.
+            This retreat brings together strong practice, workshops and home-cooked food. A small group of lovely people sharing a garden, sauna, ice bath and wood-fired hot tub.
           </p>
 
-          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-4 rounded-full bg-[#1C1410] text-[#F4EFE6] hover:bg-[#2A1E16] transition-colors text-sm uppercase tracking-wide">
-            Book your place
-          </a>
+          <div className="bg-[#1C1410] rounded-lg p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#C9A878] mb-2">6–9 May 2027 · Norfolk</p>
+              <p className="text-xl md:text-2xl font-light text-[#F4EFE6] leading-snug">{LAST_SPOT}</p>
+            </div>
+            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className={`${btn('primaryOnDark')} shrink-0`}>
+              Book the last place
+            </a>
+          </div>
         </div>
       </section>
 
@@ -297,13 +307,17 @@ export default function NorfolkRetreat() {
                   <p className="text-[17px] text-[#5C4A36]">{r.detail}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xl text-[#1C1410]">{r.price} <span className="text-base text-[#5C4A36]">{r.unit}</span></p>
-                  {r.note && <p className="text-base text-[#5C4A36]">{r.note}</p>}
+                  {r.full ? (
+                    <p className="text-lg text-[#5C4A36]">Full</p>
+                  ) : (
+                    <p className="text-xl text-[#1C1410]">{r.price} <span className="text-base text-[#5C4A36]">{r.unit}</span></p>
+                  )}
+                  {r.note && <p className="text-base font-medium text-[#785E3D]">{r.note}</p>}
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-base text-[#5C4A36] mb-8">Coming alone? We'll pair you thoughtfully.</p>
+          <p className="text-base text-[#5C4A36] mb-8">You'll share the room with one other guest.</p>
           <div className="bg-white border border-[#C9B99A] rounded-lg p-6">
             <p className="text-[#1C1410] font-medium mb-3">Included</p>
             <ul className="space-y-2 mb-5">
@@ -327,7 +341,7 @@ export default function NorfolkRetreat() {
           <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-6">How to book your place</h2>
           <ol className="border-t border-[#1C1410] mb-6">
             {[
-              <>Choose your room on the booking page.</>,
+              <>Choose the ensuite twin on the booking page.</>,
               <>Pay a <strong className="font-medium text-[#1C1410]">£300 deposit</strong> by bank transfer to hold your place.</>,
               <>Pay the balance by <strong className="font-medium text-[#1C1410]">31 March 2027</strong>. Payment plans possible.</>,
             ].map((step, i) => (
@@ -338,10 +352,10 @@ export default function NorfolkRetreat() {
             ))}
           </ol>
           <div className="bg-[#F4EFE6] rounded-lg p-5 mb-10 text-[17px] text-[#5C4A36]">
-            <strong className="font-medium text-[#1C1410]">Only 10 places.</strong> Rooms are allocated in the order bookings are received. The deposit is non-refundable.
+            <strong className="font-medium text-[#1C1410]">{LAST_SPOT}.</strong> The deposit is non-refundable.
           </div>
           <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-4 rounded-full bg-[#1C1410] text-[#F4EFE6] hover:bg-[#2A1E16] transition-colors text-sm uppercase tracking-wide mb-16">
-            Book your place
+            Book the last place
           </a>
 
           <Eyebrow>Who's teaching</Eyebrow>

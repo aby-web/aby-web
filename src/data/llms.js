@@ -66,7 +66,7 @@ export function llmsText({ events, today }) {
       ? upcoming.map((e) => `- ${longDate(e.date)}: ${e.title}, ${e.location}. ${SITE}/events/${e.slug}`)
       : ['- None scheduled at the moment.']),
     `- All events, including past ones: ${SITE}/events`,
-    `- Spring Yoga Immersion, a three-night retreat in Norfolk, 6–9 May 2027: ${SITE}/norfolk-retreat`,
+    `- Spring Yoga Immersion, a three-night retreat in Norfolk, 6–9 May 2027. One place left: a bed in a twin shared room with ensuite, £825. ${SITE}/norfolk-retreat`,
     '',
     '## More',
     '',
