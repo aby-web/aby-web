@@ -74,6 +74,9 @@ React 19 + Vite 8 SPA. Supabase backend, deployed on Vercel. UK English in all s
 
 ---
 
+**`docs/website-plan.md` is the current backlog (from 9 Dec 2026)**: what Ammar wants improved, who
+is waiting on what, and how a change goes from his phone to live. Tick items there as they ship.
+
 ## Still open (as of 22 Nov 2026)
 
 1. **Retire the `default` Supabase secret key.** Its value was shown in a Claude session on

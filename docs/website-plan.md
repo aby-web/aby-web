@@ -1,0 +1,75 @@
+# ammarbass.com: improvement plan and backlog
+
+Started 9 December 2026. This is the one list of what Ammar wants improved on the site, taken
+from every website session since 8 November 2026, `docs/site-review.md`,
+`docs/overnight-report.md`, `SEO_TASKS.md` and the open items in `CLAUDE.md`. Work is driven from
+one Claude chat on Ammar's phone. Update this file whenever an item is done or added.
+
+## How we work
+
+1. **One item at a time.** Ammar names an item by its number ("do B2") or sends something new.
+   Claude adds anything new to this list first.
+2. **Claude builds and checks it.** It runs `npm run build` and checks the page at phone width
+   (390px). Small changes go straight live (Ammar's standing rule); anything big or hard to undo
+   gets a screenshot first.
+3. **Live and ticked.** Claude pushes to `main`, checks the live page, ticks the item here and
+   reports in two or three lines.
+4. **Monthly check (first of the month).** Claude checks: events coming up and their prices,
+   the class schedule against the studios, anything date-bound (holiday banner, sold-out
+   notices), Search Console messages Ammar forwards, and the "chatbot test" in C4.
+
+## Done since November (for reference)
+
+Prices and session types (8 Nov); /onboard fields; Norfolk retreat page (14 Nov); Saturday class,
+HOME Tuesday class, Indaba removed (21 Nov); site review Stages 1–4, pre-rendering, security
+lock-down, admin login messages, analytics events, event prices and search data (21–23 Nov);
+Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
+
+## A. Waiting on Ammar (Claude can't do these without something from you)
+
+- [ ] **A1. Saturday class venue name and booking link.** `SATURDAY_VENUE_NAME` and
+      `SATURDAY_BOOKING_URL` in `src/data/classes.js`. Until then the page says "Marylebone" and
+      booking is through WhatsApp. Also confirm the level wording ("some yoga experience").
+- [ ] **A2. A photo of you teaching one student in the loft studio.** The single biggest gap on
+      `/private-sessions`; the hero uses the studio photo until then.
+- [ ] **A3. A photo of you teaching from the front of a class** for the homepage (it uses the
+      Barbican photo).
+- [ ] **A4. Yorigam logo** for the footer (shows the name in text now).
+- [ ] **A5. Bookings-opened date for each new event** (`src/data/bookingsOpened.js`), for
+      Google's event data.
+- [ ] **A6. A second free video** for `/practice`, when you record one.
+- [ ] **A7. Retire the old Supabase `default` secret key.** Planned job in `CLAUDE.md` item 1:
+      you create a new key, Claude moves the 7 functions to it, you test `/admin`, then you
+      delete the old key. Then delete `SUPABASE_ACCESS_TOKEN` from `.env` and supabase.com.
+
+## B. Claude can do now
+
+- [ ] **B1. Let Claude edit events from this chat.** You no longer want to use `/admin`. Claude
+      needs your OK, in this session, to write to the database (it was blocked once already).
+      Once allowed: add, change and remove events and holidays, and start the site rebuild.
+- [ ] **B2. Retreat price in the database.** Decide: leave £625 to £1,195, or set £825 to match
+      the retreat page. (Asked 9 Dec.)
+- [ ] **B3. Wording promises in the FAQ and private sessions:** "8–12 sessions" and "10–15
+      sessions" (for a handstand) are promises you may not want in writing. Soften or remove.
+- [ ] **B4. "Last updated" dates** on the schedule and prices, which chatbots and Google trust.
+- [ ] **B5. Search data:** check the Person and LocalBusiness data list all current studios,
+      classes and training after the Indaba change.
+- [ ] **B6. Handstand coaching page** (`/handstand-coaching`, planned in `SEO_TASKS.md` Phase 4
+      and in the review as "a new page, later"). Needs your OK on the copy, prices and whether
+      it's worth a menu slot.
+- [ ] **B7. Once Norfolk sells out:** swap the strip to "Sold out", keep the page as a
+      past-event page after May. Announce the next retreat only when you say so.
+
+## C. Off the site (you do these; Claude can draft text or check)
+
+- [ ] **C1. Google Business Profile** as a service business in West Hampstead, category
+      "Yoga instructor", linked to `/private-sessions`.
+- [ ] **C2. Google reviews:** ask private clients and Saturday regulars; aim for ten.
+- [ ] **C3. Studio links:** ask HOME Wellness, BXR, Flo, Yogarise and MoreYoga to link your
+      teacher profile to ammarbass.com.
+- [ ] **C4. Monthly chatbot test:** ask ChatGPT, Claude, Perplexity and Google "Who teaches
+      private yoga in West Hampstead?" and "Saturday yoga class in Marylebone"; note the answers.
+- [ ] **C5. Same one-line description** on Instagram, the WhatsApp group and any directory.
+- [ ] **C6. Search Console:** check the three Events issues you validated on 23 Nov have
+      cleared; forward any new emails.
+- [ ] **C7. Analytics:** mark `book_call_click` and `whatsapp_enquiry_click` as key events.
