@@ -64,7 +64,7 @@ export const pages = [
   },
   {
     path: '/private-sessions',
-    updated: '2026-11-21',
+    updated: '2026-12-09',
     title: 'Private Yoga Sessions in West Hampstead | Ammar Bass',
     description:
       'One-to-one yoga in West Hampstead, London. Build strong foundations or work towards handstands and arm balances — sessions designed around you. Free 15-min discovery call.',
@@ -74,7 +74,7 @@ export const pages = [
   },
   {
     path: '/schedule',
-    updated: '2026-11-21',
+    updated: '2026-12-09',
     title: 'Weekly Yoga Class Schedule in London | Ammar Bass',
     description:
       "Ammar Bass's weekly yoga classes by day: his own Saturday class in Marylebone, and classes at HOME Wellness, Flo, BXR and Yogarise, with a booking link for each studio.",
@@ -84,7 +84,7 @@ export const pages = [
   },
   {
     path: '/saturday-class',
-    updated: '2026-11-21',
+    updated: '2026-12-09',
     title: 'Saturday Yoga Class in Marylebone | Ammar Bass',
     description:
       'A strong 90-minute vinyasa class with Ammar Bass in Marylebone, London. Saturdays 11:30–13:00, from 5 December 2026. £15 drop-in. Join the WhatsApp group to come.',

@@ -11,7 +11,8 @@ import BookingBar from '../components/BookingBar';
 import { WhatsAppButton } from '../components/WhatsAppGroupButton';
 import { BTN, TEXT } from '../components/ui';
 import { supabase } from '../lib/supabase';
-import { pricing, offers, formats, PRICE_60, PRIVATE_WHATSAPP_URL } from '../data/privateSessions';
+import { pricing, offers, formats, PRICE_60, PRICES_UPDATED, PRIVATE_WHATSAPP_URL } from '../data/privateSessions';
+import { longDate } from '../data/classes';
 import { privateFaqs } from '../data/faqs';
 import { privateService, faqPage } from '../data/schema';
 
@@ -223,6 +224,7 @@ export default function PrivateSessions() {
                 </div>
               ))}
             </dl>
+            <p className="text-base text-[#5C4A36] mt-4">Prices last updated {longDate(PRICES_UPDATED)}.</p>
           </div>
         </section>
 

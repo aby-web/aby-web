@@ -11,6 +11,9 @@ import { BTN, TEXT } from '../components/ui';
 import {
   SATURDAY_AREA,
   SATURDAY_BOOKING_URL,
+  SATURDAY_PACK_PRICE,
+  SATURDAY_PACK_SIZE,
+  saturdayPriceText,
   SATURDAY_PRICE,
   SATURDAY_START,
   SATURDAY_VENUE_NAME,
@@ -28,9 +31,8 @@ import { SATURDAY_BOOKINGS_OPENED } from '../data/bookingsOpened';
  * src/data/classes.js, so they change in one place.
  *
  * Still to confirm with Ammar (search for TODO):
- *   - the venue name (SATURDAY_VENUE_NAME in classes.js; null for now)
  *   - the level wording below ("Suitable if you have some yoga experience.")
- *   - a booking page address (SATURDAY_BOOKING_URL in classes.js; null for now)
+ * The venue name is left out on purpose while the room changes week to week.
  * How long the class ran at Indaba is deliberately left out.
  */
 
@@ -95,15 +97,26 @@ export default function SaturdayClass() {
             },
             "organizer": personRef,
             "performer": { "@type": "Person", "name": "Ammar Bass" },
-            "offers": {
-              "@type": "Offer",
-              "name": "Drop-in",
-              "price": String(SATURDAY_PRICE),
-              "priceCurrency": "GBP",
-              "url": SATURDAY_BOOKING_URL || PAGE_URL,
-              "availability": "https://schema.org/InStock",
-              "validFrom": SATURDAY_BOOKINGS_OPENED
-            }
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Drop-in",
+                "price": String(SATURDAY_PRICE),
+                "priceCurrency": "GBP",
+                "url": SATURDAY_BOOKING_URL || PAGE_URL,
+                "availability": "https://schema.org/InStock",
+                "validFrom": SATURDAY_BOOKINGS_OPENED
+              },
+              {
+                "@type": "Offer",
+                "name": `${SATURDAY_PACK_SIZE}-class pack, no expiry`,
+                "price": String(SATURDAY_PACK_PRICE),
+                "priceCurrency": "GBP",
+                "url": SATURDAY_BOOKING_URL || PAGE_URL,
+                "availability": "https://schema.org/InStock",
+                "validFrom": SATURDAY_BOOKINGS_OPENED
+              }
+            ]
           })}
         </script>
       </Helmet>
@@ -120,7 +133,7 @@ export default function SaturdayClass() {
               Saturday yoga class in Marylebone
             </h1>
             <p className="text-lg text-[#1C1410] leading-relaxed mb-8">
-              Saturdays, 11:30–13:00{notStartedYet ? `, from ${longDate(SATURDAY_START)}` : ''}. {where}. £{SATURDAY_PRICE} drop-in.
+              Saturdays, 11:30–13:00{notStartedYet ? `, from ${longDate(SATURDAY_START)}` : ''}. {where}. {saturdayPriceText()}.
             </p>
             <JoinButtons />
           </div>
@@ -165,7 +178,7 @@ export default function SaturdayClass() {
               <h2 className="text-2xl md:text-[28px] font-light text-[#1C1410] mb-3">How to join</h2>
               <p>
                 {SATURDAY_BOOKING_URL
-                  ? 'Book your place online, then join the WhatsApp group. I post the address and any changes there.'
+                  ? `Book a single class or a pack of ${SATURDAY_PACK_SIZE} online (£${SATURDAY_PACK_PRICE}, so £${SATURDAY_PACK_PRICE / SATURDAY_PACK_SIZE} a class, and it never expires). Then join the WhatsApp group: the room in Marylebone can change while I settle on a permanent one, so I post the address there each week.`
                   : 'Join the WhatsApp group. I post the address, how to book and any changes there.'}
               </p>
             </div>
@@ -198,7 +211,7 @@ export default function SaturdayClass() {
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-light text-[#F4EFE6] mb-4">Come on Saturday</h2>
             <p className={`${TEXT.bodyOnDark} mb-8`}>
-              Saturdays, 11:30–13:00 in {SATURDAY_AREA}. £{SATURDAY_PRICE} drop-in.
+              Saturdays, 11:30–13:00 in {SATURDAY_AREA}. {saturdayPriceText()}.
             </p>
             <JoinButtons dark />
           </div>

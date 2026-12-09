@@ -12,7 +12,7 @@
  */
 import { SITE } from './pages';
 import { PRICE_60, PRICE_75 } from './privateSessions';
-import { SATURDAY_PRICE, SATURDAY_PAGE } from './classes';
+import { SATURDAY_PRICE, SATURDAY_PAGE, SATURDAY_PACK_PRICE, SATURDAY_PACK_SIZE } from './classes';
 
 export const PERSON_ID = `${SITE}/#ammar`;
 export const BUSINESS_ID = `${SITE}/#business`;
@@ -117,6 +117,14 @@ export const business = {
         '@type': 'Offer',
         name: 'Saturday class in Marylebone, drop-in',
         price: String(SATURDAY_PRICE),
+        priceCurrency: 'GBP',
+        url: `${SITE}${SATURDAY_PAGE}`,
+        itemOffered: { '@type': 'Service', name: 'Saturday yoga class in Marylebone' },
+      },
+      {
+        '@type': 'Offer',
+        name: `Saturday class in Marylebone, ${SATURDAY_PACK_SIZE}-class pack (no expiry)`,
+        price: String(SATURDAY_PACK_PRICE),
         priceCurrency: 'GBP',
         url: `${SITE}${SATURDAY_PAGE}`,
         itemOffered: { '@type': 'Service', name: 'Saturday yoga class in Marylebone' },

@@ -5,6 +5,9 @@
  * here and every page (and the search-engine data) picks it up.
  */
 
+// When the prices below last changed; shown under the price list.
+export const PRICES_UPDATED = '2026-11-08';
+
 export const PRICE_60 = 80;
 export const PRICE_75 = 90;
 export const PACK_SIZE = 5;

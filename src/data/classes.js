@@ -8,6 +8,10 @@
 // The schedule is rendered in the visitor's browser, so these switch over on
 // the day by themselves. No redeploy or follow-up commit is needed.
 
+// When the timetable last changed; shown on /schedule. Change it by hand
+// whenever you edit the schedule or the Saturday class details.
+export const SCHEDULE_UPDATED = '2026-12-09';
+
 // ── Ammar's Saturday class ────────────────────────────────────────────────
 // Everything about the class is set here and read by /saturday-class, the
 // homepage hero note, the schedule card, the menu and the footer.
@@ -15,11 +19,17 @@ export const SATURDAY_PAGE = '/saturday-class';
 export const SATURDAY_AREA = 'Marylebone';
 export const SATURDAY_START = '2026-12-05';
 export const SATURDAY_PRICE = 15; // £, drop-in
+// A pack of 5 classes for £70 (£14 a class), no expiry. Sold on Yorigam.
+export const SATURDAY_PACK_SIZE = 5;
+export const SATURDAY_PACK_PRICE = 70;
+export const saturdayPriceText = () =>
+  `£${SATURDAY_PRICE} drop-in, or ${SATURDAY_PACK_SIZE} classes for £${SATURDAY_PACK_PRICE} with no expiry`;
 
-// TODO(Ammar): venue name once the school confirms, e.g. 'St Example Hall'.
-// While this is null the site says only "Marylebone" and the address is
-// shared in the WhatsApp group. Set it and it appears on the page, the
-// schedule card and the search-engine data.
+// Null on purpose (Ammar, 9 Dec 2026): the room in Marylebone changes while
+// he looks for a permanent one, so the site says only "Marylebone" and the
+// address is posted in the WhatsApp group each week. Set a name here once
+// there is a permanent venue and it appears on the page, the schedule card
+// and the search-engine data.
 export const SATURDAY_VENUE_NAME = null;
 
 // Indaba's last day. Until then the page says Indaba "closes at the end of
@@ -29,11 +39,10 @@ export const INDABA_LAST_DAY = '2026-11-30';
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/CUYlKibLFgpFfFPRXp7O5t?s=qt&p=i&iam=2';
 export const WHATSAPP_GROUP_NAME = "Ammar's Saturday 11:30";
 
-// TODO(Ammar): when the Yorigam booking page for the class exists, paste its
-// address here (e.g. 'https://yorigam.com/book/...'). The main button on
-// /saturday-class then becomes "Book your place" and the WhatsApp group
-// becomes the second link. Leave null to keep booking through WhatsApp.
-export const SATURDAY_BOOKING_URL = null;
+// The Yorigam booking page (single class or 5-class pack). The main button on
+// /saturday-class is "Book your place"; the WhatsApp group is the second link.
+// Set to null to go back to booking through WhatsApp.
+export const SATURDAY_BOOKING_URL = 'https://yorigam.com/class/C5FHPslGlgXn0xOYFJWyct-Q5ie7EBrIDFQUwOZ4ySU';
 
 // "Marylebone, W1" or "St Example Hall, Marylebone, W1".
 export const saturdayWhere = () =>

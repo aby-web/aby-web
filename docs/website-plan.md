@@ -27,14 +27,12 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 
 ## A. Waiting on Ammar (Claude can't do these without something from you)
 
-- [ ] **A1. Saturday class venue name and booking link.** `SATURDAY_VENUE_NAME` and
-      `SATURDAY_BOOKING_URL` in `src/data/classes.js`. Until then the page says "Marylebone" and
-      booking is through WhatsApp. Also confirm the level wording ("some yoga experience").
+- [x] **A1. Saturday class venue name and booking link.** Done 9 Dec: booking is on Yorigam (£15, or 5 for £70 with no expiry). No venue name on purpose: the room changes while you look for a permanent one, so the site says Marylebone and the address goes in the WhatsApp group. Level wording still unconfirmed.
 - [ ] **A2. A photo of you teaching one student in the loft studio.** The single biggest gap on
       `/private-sessions`; the hero uses the studio photo until then.
 - [ ] **A3. A photo of you teaching from the front of a class** for the homepage (it uses the
       Barbican photo).
-- [ ] **A4. Yorigam logo** for the footer (shows the name in text now).
+- [x] **A4. Yorigam logo** Decided 9 Dec: no logo for now; the footer keeps the name in text.
 - [ ] **A5. Bookings-opened date for each new event** (`src/data/bookingsOpened.js`), for
       Google's event data.
 - [ ] **A6. A second free video** for `/practice`, when you record one.
@@ -44,15 +42,11 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 
 ## B. Claude can do now
 
-- [ ] **B1. Let Claude edit events from this chat.** You no longer want to use `/admin`. Claude
-      needs your OK, in this session, to write to the database (it was blocked once already).
-      Once allowed: add, change and remove events and holidays, and start the site rebuild.
+- [x] **B1. Let Claude edit events from this chat.** Done 9 Dec: you approve each database write in this chat.
 - [x] **B2. Retreat price in the database.** Set to £825 on 9 Dec, matching the retreat page.
-- [ ] **B3. Wording promises in the FAQ and private sessions:** "8–12 sessions" and "10–15
-      sessions" (for a handstand) are promises you may not want in writing. Soften or remove.
-- [ ] **B4. "Last updated" dates** on the schedule and prices, which chatbots and Google trust.
-- [ ] **B5. Search data:** check the Person and LocalBusiness data list all current studios,
-      classes and training after the Indaba change.
+- [x] **B3. Wording promises in the FAQ and private sessions:** Done 9 Dec: the FAQ no longer promises 8–12 or 10–15 sessions.
+- [x] **B4. "Last updated" dates** Done 9 Dec: /schedule shows its last-updated date (`SCHEDULE_UPDATED` in classes.js) and the private prices show theirs (`PRICES_UPDATED` in privateSessions.js). Change them by hand when those change.
+- [x] **B5. Search data:** Checked 9 Dec: studios, training and prices match the site; the Saturday 5-class pack was added.
 - [ ] **B6. Handstand coaching page** (`/handstand-coaching`, planned in `SEO_TASKS.md` Phase 4
       and in the review as "a new page, later"). Needs your OK on the copy, prices and whether
       it's worth a menu slot.

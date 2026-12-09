@@ -107,7 +107,7 @@ export const privateFaqs = [
       },
       {
         q: 'How many sessions will I need?',
-        a: 'It depends on your goal. Most students see significant progress in 8-12 sessions. Some specific goals (like a solid handstand) typically take 10-15 sessions with consistent practice between sessions. Book a discovery call to discuss your specific goals and create a plan.',
+        a: 'It depends on your goal, where you are starting from and how much you practise between sessions. A skill like a handstand takes longer than building a steady home practice. On the free discovery call we talk about your goal, and I suggest how often to meet and when to review your progress.',
       },
       {
         q: 'Do I need to practise between sessions?',

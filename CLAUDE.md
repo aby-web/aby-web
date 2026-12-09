@@ -89,10 +89,10 @@ is waiting on what, and how a change goes from his phone to live. Tick items the
    `default`; only then does Ammar delete it. The enquiry trigger is already off it (it uses
    the `enquiry_trigger` key, held in the Vault as `notify_enquiry_key`). Do this as its own
    job, with Ammar testing `/admin` straight after.
-2. **Saturday class venue name and booking link.** `SATURDAY_VENUE_NAME` and
-   `SATURDAY_BOOKING_URL` in `src/data/classes.js` are still `null`, so the page says
-   "Marylebone" and booking is through the WhatsApp group. Waiting for Ammar. The level
-   wording ("some yoga experience") is also unconfirmed.
+2. **Saturday class (settled 9 Dec 2026).** Booking is on Yorigam (`SATURDAY_BOOKING_URL`;
+   £15 drop-in or 5 classes for £70, no expiry). `SATURDAY_VENUE_NAME` stays `null` on purpose:
+   the room changes week to week while Ammar looks for a permanent one, and the address is posted
+   in the WhatsApp group. The level wording ("some yoga experience") is still unconfirmed.
 3. **A one-to-one teaching photo for `/private-sessions`.** The hero uses the studio photo
    until Ammar supplies one.
 

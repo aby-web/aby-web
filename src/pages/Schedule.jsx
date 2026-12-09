@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import BookCallButton from '../components/BookCallButton';
 import { SaturdayCard, WeekByDay, StudioLinks } from '../components/WeekSchedule';
 import { BTN, TEXT } from '../components/ui';
+import { longDate, SCHEDULE_UPDATED } from '../data/classes';
 
 // /schedule — every weekly class, by day. Ammar's own Saturday class comes
 // first and looks different from the studio classes; each studio has one
@@ -26,6 +27,7 @@ export default function Schedule() {
             <p className={`${TEXT.body} max-w-2xl`}>
               My own class on Saturdays in Marylebone, and weekly classes at HOME Wellness, Flo, BXR and Yogarise. Studio classes are booked with each studio.
             </p>
+            <p className="text-base text-[#5C4A36] mt-4">Last updated {longDate(SCHEDULE_UPDATED)}.</p>
           </div>
         </section>
 
