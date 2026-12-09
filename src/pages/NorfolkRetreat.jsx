@@ -18,6 +18,29 @@ const DESCRIPTION =
 
 // The one place still free (December 2026). The other rooms are full.
 const LAST_SPOT = 'Last spot: 1 bed in a twin shared room with ensuite, £825';
+const PLACES = 10;
+const BOOKED = 9;
+
+// "10 places" struck through, then how many are booked and left.
+const PlacesLine = ({ dark = false }) => (
+  <>
+    <s className={dark ? 'text-[#B8A584]' : 'text-[#5C4A36]'}>{PLACES} places</s>{' '}
+    {BOOKED} booked · {PLACES - BOOKED} left
+  </>
+);
+
+// A row of dots, one per place: filled for booked, an open ring for the place still free.
+const PlacesDots = ({ dark = false }) => (
+  <span role="img" aria-label={`${BOOKED} of ${PLACES} places booked, ${PLACES - BOOKED} left`} className="flex gap-1.5">
+    {Array.from({ length: PLACES }, (_, i) =>
+      i < BOOKED ? (
+        <span key={i} className={`w-3 h-3 rounded-full ${dark ? 'bg-[#C9A878]' : 'bg-[#785E3D]'}`} />
+      ) : (
+        <span key={i} className={`w-3 h-3 rounded-full border-2 ${dark ? 'border-[#F4EFE6]' : 'border-[#1C1410]'}`} />
+      )
+    )}
+  </span>
+);
 
 const stats = [
   ['3', 'nights away from the city'],
@@ -151,15 +174,19 @@ export default function NorfolkRetreat() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
             {[
-              ['6–9 May 2027', 'Thursday to Sunday, 3 nights', false],
-              ['Norfolk, UK', '2 hours away from London', false],
-              ['1 place left', 'A bed in an ensuite twin', true],
-            ].map(([head, sub, accent]) => (
+              ['6–9 May 2027', 'Thursday to Sunday, 3 nights'],
+              ['Norfolk, UK', '2 hours away from London'],
+            ].map(([head, sub]) => (
               <div key={head} className="border-t border-[#1C1410]/70 pt-3">
-                <p className={`text-lg ${accent ? 'text-[#785E3D]' : 'text-[#1C1410]'}`}>{head}</p>
+                <p className="text-lg text-[#1C1410]">{head}</p>
                 <p className="text-base text-[#5C4A36]">{sub}</p>
               </div>
             ))}
+            <div className="border-t border-[#1C1410]/70 pt-3">
+              <p className="text-lg text-[#1C1410]"><PlacesLine /></p>
+              <div className="mt-2 mb-1"><PlacesDots /></div>
+              <p className="text-base text-[#5C4A36]">Last bed: ensuite twin</p>
+            </div>
           </div>
 
           <p className="text-[17px] text-[#5C4A36] leading-relaxed max-w-3xl mb-10">
@@ -168,7 +195,9 @@ export default function NorfolkRetreat() {
 
           <div className="bg-[#1C1410] rounded-lg p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#C9A878] mb-2">6–9 May 2027 · Norfolk</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#C9A878] mb-3">6–9 May 2027 · Norfolk</p>
+              <p className="text-[17px] text-[#F4EFE6] mb-2"><PlacesLine dark /></p>
+              <div className="mb-4"><PlacesDots dark /></div>
               <p className="text-xl md:text-2xl font-light text-[#F4EFE6] leading-snug">{LAST_SPOT}</p>
             </div>
             <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className={`${btn('primaryOnDark')} shrink-0`}>

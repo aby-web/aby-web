@@ -10,6 +10,12 @@ export const testimonials = [
     pages: ['private-sessions', 'home'],
   },
   {
+    quote: 'Ammar is an extraordinary teacher, patient and encouraging as he explains each step to improve each pose. He is a serious athlete armed with great knowledge and grace.',
+    name: 'Scott',
+    context: 'Private client',
+    pages: ['private-sessions', 'home'],
+  },
+  {
     quote: "There's nothing like a one-to-one with Ammar, who's a passionate and demanding instructor and a warm, balanced person.",
     name: 'Anne',
     context: 'Private client',
