@@ -9,7 +9,7 @@ import Testimonials from '../components/Testimonials';
 import { SaturdayCard, NextClasses } from '../components/WeekSchedule';
 import { BTN, TEXT } from '../components/ui';
 import { PRICE_60 } from '../data/privateSessions';
-import { SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_START, longDate } from '../data/classes';
+import { SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, longDate } from '../data/classes';
 import { eventPath, useEvents } from '../lib/events';
 import useToday from '../lib/useToday';
 import { person, business } from '../data/schema';
@@ -100,7 +100,7 @@ function Offers() {
           look={BTN.secondary}
           label="About the Saturday class"
         >
-          Saturdays, 11:30–13:00 in Marylebone{startsLater ? `, from ${longDate(SATURDAY_START, false)}` : ''}. £{SATURDAY_PRICE} drop-in.
+          Saturdays, 11:30–13:00 in Marylebone{startsLater ? `, from ${longDate(SATURDAY_START, false)}` : ''}. £{SATURDAY_PRICE} drop-in, or {SATURDAY_PACK_SIZE} classes for £{SATURDAY_PACK_PRICE}.
         </OfferCard>
       </div>
     </section>

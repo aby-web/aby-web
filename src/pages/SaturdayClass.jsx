@@ -165,9 +165,8 @@ export default function SaturdayClass() {
 
             <div>
               <h2 className="text-2xl md:text-[28px] font-light text-[#1C1410] mb-3">What to expect</h2>
-              {/* TODO(Ammar): confirm the level wording ("some yoga experience"). */}
               <p>
-                A strong vinyasa class with time for arm balances and inversions, taught without music. Suitable if you have some yoga experience. New to yoga?{' '}
+                A strong vinyasa class with time for arm balances and inversions, taught without music. Suitable if you have some yoga experience: it's not a beginners' class. New to yoga?{' '}
                 <a href="/private-sessions" className="text-[#785E3D] underline underline-offset-4 hover:text-[#1C1410]">
                   Start with a private session
                 </a>.
@@ -178,14 +177,19 @@ export default function SaturdayClass() {
               <h2 className="text-2xl md:text-[28px] font-light text-[#1C1410] mb-3">How to join</h2>
               <p>
                 {SATURDAY_BOOKING_URL
-                  ? `Book a single class or a pack of ${SATURDAY_PACK_SIZE} online (£${SATURDAY_PACK_PRICE}, so £${SATURDAY_PACK_PRICE / SATURDAY_PACK_SIZE} a class, and it never expires). Then join the WhatsApp group: the room in Marylebone can change while I settle on a permanent one, so I post the address there each week.`
+                  ? `Book a single class or a pack of ${SATURDAY_PACK_SIZE} online (£${SATURDAY_PACK_PRICE}, so £${SATURDAY_PACK_PRICE / SATURDAY_PACK_SIZE} a class, and it never expires). Then join the WhatsApp group, which is how you join the Saturday community: I post the week's address there (the room in Marylebone can change while I settle on a permanent one) and any updates, and you can ask for what you'd like to learn in class.`
                   : 'Join the WhatsApp group. I post the address, how to book and any changes there.'}
               </p>
             </div>
 
             <div>
               <h2 className="text-2xl md:text-[28px] font-light text-[#1C1410] mb-3">What to bring</h2>
-              <p>Bring your own mat and water. Doors open at 11:15.</p>
+              <p>Bring your own mat and water; I bring the props. Doors open at 11:15.</p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl md:text-[28px] font-light text-[#1C1410] mb-3">If you can't make it</h2>
+              <p>Cancel at least 2 hours before class, and a class you've paid for rolls on to the next week.</p>
             </div>
           </div>
         </section>

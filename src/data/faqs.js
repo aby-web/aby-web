@@ -1,4 +1,7 @@
-import { priceSummary } from './privateSessions';
+import { priceSummary, PACK_SIZE } from './privateSessions';
+import { SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE } from './classes';
+
+const saturdayPrices = `£${SATURDAY_PRICE} drop-in, or ${SATURDAY_PACK_SIZE} classes for £${SATURDAY_PACK_PRICE} with no expiry`;
 
 /*
  * Questions and answers.
@@ -12,7 +15,7 @@ import { priceSummary } from './privateSessions';
 
 export const classFaqs = [
   {
-    category: 'Getting Started',
+    category: 'Getting started',
     questions: [
       {
         q: "I'm new to yoga. Are your classes suitable for beginners?",
@@ -29,19 +32,19 @@ export const classFaqs = [
     ],
   },
   {
-    category: 'Classes & Schedule',
+    category: 'Classes & schedule',
     questions: [
       {
         q: 'How do I book a class?',
-        a: "Studio classes are booked on each studio's own website; the links are on the schedule page. My Saturday class in Marylebone is booked through its WhatsApp group.",
+        a: `Studio classes are booked on each studio's own website; the links are on the schedule page. My Saturday class in Marylebone is booked online on Yorigam: ${saturdayPrices}. Then join the Saturday WhatsApp group, which is how you join the Saturday community: I post the week's address and any updates there, and you can ask for what you'd like to learn in class.`,
       },
       {
         q: "What's the cancellation policy?",
-        a: "This varies by studio — typically between 6-12 hours notice. Please refer to the individual studio's cancellation policy when booking.",
+        a: "For studio classes it varies by studio, typically between 6 and 12 hours' notice. Please check the studio's own cancellation policy when booking. My Saturday class is flexible: cancel at least 2 hours before, and a class you've paid for but can't make rolls on to the next week.",
       },
       {
         q: 'Do you offer drop-ins or do I need a membership?',
-        a: "All studios offer drop-in options and membership packages. Drop-ins are great for trying a class. If you're planning to come regularly, memberships work out more cost-effective.",
+        a: `All studios offer drop-in options and membership packages. Drop-ins are great for trying a class. If you're planning to come regularly, memberships work out more cost-effective. My Saturday class is ${saturdayPrices}.`,
       },
       {
         q: "What's the difference between your class types?",
@@ -67,7 +70,7 @@ export const classFaqs = [
     ],
   },
   {
-    category: 'Practice & Philosophy',
+    category: 'Practice & philosophy',
     questions: [
       {
         q: 'Your classes sound intense. Is it all about strength?',
@@ -108,6 +111,18 @@ export const privateFaqs = [
       {
         q: 'How many sessions will I need?',
         a: 'It depends on your goal, where you are starting from and how much you practise between sessions. A skill like a handstand takes longer than building a steady home practice. On the free discovery call we talk about your goal, and I suggest how often to meet and when to review your progress.',
+      },
+      {
+        q: 'How do I pay?',
+        a: `By bank transfer or cash. A pack of ${PACK_SIZE} sessions is paid in advance and doesn't expire.`,
+      },
+      {
+        q: "What's your cancellation policy?",
+        a: "Please give at least 24 hours' notice to cancel or move a session.",
+      },
+      {
+        q: 'What should I wear?',
+        a: 'Any comfortable sports clothing. In the studio, mats and props are provided.',
       },
       {
         q: 'Do I need to practise between sessions?',

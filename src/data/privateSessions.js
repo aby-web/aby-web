@@ -26,7 +26,7 @@ export const PRIVATE_WHATSAPP_URL = `https://wa.me/${PRIVATE_WHATSAPP_NUMBER}`;
 export const pricing = [
   { label: '60-minute session', price: `£${PRICE_60}` },
   { label: '75-minute session', price: `£${PRICE_75}` },
-  { label: `${PACK_SIZE}-session pack`, price: `${PACK_DISCOUNT}% off, pre-paid` },
+  { label: `${PACK_SIZE}-session pack`, price: `${PACK_DISCOUNT}% off, pre-paid, no expiry` },
   { label: 'Online', price: 'Same prices' },
   { label: 'Small group (friends or colleagues)', price: 'Price on request' },
   { label: 'Discovery call', price: 'Free — 15 min' },

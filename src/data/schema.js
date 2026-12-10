@@ -31,7 +31,7 @@ const SIVANANDA = { '@type': 'Organization', name: 'Sivananda Kutir' };
 // Sivananda course is listed below as a credential; the other two are named
 // here and in `knowsAbout` as training, not as certificates.
 export const TRAINING_SUMMARY =
-  'Trained at Sivananda Kutir (200-hour teacher training, 2022), in Rocket with David Kyle, and in alignment and assists with Stewart Gilchrist.';
+  'Trained at Sivananda Kutir (200-hour teacher training, 2021), in Rocket with David Kyle, and in alignment and assists with Stewart Gilchrist.';
 
 export const person = {
   '@type': 'Person',

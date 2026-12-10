@@ -44,7 +44,7 @@ const PRIVATE = { prerender: false, index: false, sitemap: false };
 export const pages = [
   {
     path: '/',
-    updated: '2026-11-22',
+    updated: '2026-12-10',
     title: 'Ammar Bass | Yoga Teacher London | Vinyasa, Handstands & Arm Balances',
     description:
       'London yoga teacher specialising in strong vinyasa, handstands and arm balances. Classes at HOME Wellness, BXR, Yogarise, Flo and my own Saturday class in Marylebone. Events and retreats.',
@@ -54,7 +54,7 @@ export const pages = [
   },
   {
     path: '/about',
-    updated: '2026-11-22',
+    updated: '2026-12-10',
     title: 'About Ammar Bass | London Yoga Teacher | Strength & Alignment Focus',
     description:
       'Vipassana meditation practitioner with a competitive swimming and powerlifting background. Teaching alignment-focused vinyasa across London, specialising in arm balances, inversions and biomechanics.',
@@ -64,7 +64,7 @@ export const pages = [
   },
   {
     path: '/private-sessions',
-    updated: '2026-12-09',
+    updated: '2026-12-10',
     title: 'Private Yoga Sessions in West Hampstead | Ammar Bass',
     description:
       'One-to-one yoga in West Hampstead, London. Build strong foundations or work towards handstands and arm balances — sessions designed around you. Free 15-min discovery call.',
@@ -74,7 +74,7 @@ export const pages = [
   },
   {
     path: '/schedule',
-    updated: '2026-12-09',
+    updated: '2026-12-10',
     title: 'Weekly Yoga Class Schedule in London | Ammar Bass',
     description:
       "Ammar Bass's weekly yoga classes by day: his own Saturday class in Marylebone, and classes at HOME Wellness, Flo, BXR and Yogarise, with a booking link for each studio.",
@@ -84,17 +84,17 @@ export const pages = [
   },
   {
     path: '/saturday-class',
-    updated: '2026-12-09',
+    updated: '2026-12-10',
     title: 'Saturday Yoga Class in Marylebone | Ammar Bass',
     description:
-      'A strong 90-minute vinyasa class with Ammar Bass in Marylebone, London. Saturdays 11:30–13:00, from 5 December 2026. £15 drop-in. Join the WhatsApp group to come.',
+      'A strong 90-minute vinyasa class with Ammar Bass in Marylebone, London. Saturdays 11:30–13:00. £15 drop-in, or 5 classes for £70 with no expiry. Book online.',
     image: `${SITE}/images/og-saturday-class.jpg`,
     imageAlt: 'Students resting at the end of a yoga class while Ammar Bass sits at the front of the room',
     ...PUBLIC,
   },
   {
     path: '/events',
-    updated: '2026-11-22',
+    updated: '2026-12-10',
     title: 'Yoga Events & Retreats in London | Ammar Bass',
     description:
       'Yoga events and retreats with Ammar Bass: 120 Power, a strong two-hour practice in London, and retreats away. Dates, places and booking.',
@@ -114,7 +114,7 @@ export const pages = [
   },
   {
     path: '/faq',
-    updated: '2026-11-22',
+    updated: '2026-12-10',
     title: 'FAQ | Ammar Bass Yoga | Common Questions Answered',
     description:
       'Questions about classes, events, retreats and practice philosophy — everything worth knowing before training with Ammar Bass in London.',
@@ -124,7 +124,7 @@ export const pages = [
   },
   {
     path: '/norfolk-retreat',
-    updated: '2026-12-09',
+    updated: '2026-12-10',
     title: 'Spring Yoga Immersion 2027 — Norfolk Yoga Retreat | Ammar Bass',
     description:
       'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. One place left.',

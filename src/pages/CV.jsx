@@ -324,7 +324,7 @@ export default function CV() {
                 </div>
                 <div className="cert-item">
                   <div className="cert-name">Hatha Yoga Teacher Training | 200h</div>
-                  <div className="cert-meta">Sivananda Kutir<br />India, 2022</div>
+                  <div className="cert-meta">Sivananda Kutir<br />India, 2021</div>
                 </div>
               </div>
             </div>

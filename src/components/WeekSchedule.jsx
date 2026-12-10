@@ -1,4 +1,4 @@
-import { weekByDay, nextClassDays, studios, shortDate, SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_START, saturdayWhere, SATURDAY_VENUE_NAME } from '../data/classes';
+import { weekByDay, nextClassDays, studios, shortDate, SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, saturdayWhere, SATURDAY_VENUE_NAME } from '../data/classes';
 import useToday from '../lib/useToday';
 import { BTN, TEXT, btn } from './ui';
 
@@ -30,7 +30,7 @@ export function SaturdayCard({ photo = true }) {
         <p className={`${TEXT.eyebrowOnDark} mb-3`}>My own class</p>
         <h3 className="text-2xl md:text-3xl font-light mb-3">Saturday class in Marylebone</h3>
         <p className={`${TEXT.bodyOnDark} ${photo ? 'mb-1' : 'mb-5'}`}>
-          Saturdays, 11:30–13:00{notStartedYet ? `, from ${shortDate(SATURDAY_START)}` : ''}. £{SATURDAY_PRICE} drop-in.
+          Saturdays, 11:30–13:00{notStartedYet ? `, from ${shortDate(SATURDAY_START)}` : ''}. £{SATURDAY_PRICE} drop-in, or {SATURDAY_PACK_SIZE} classes for £{SATURDAY_PACK_PRICE}.
         </p>
         {photo && (
           <p className={`${TEXT.bodyOnDark} mb-6`}>

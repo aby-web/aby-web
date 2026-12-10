@@ -27,7 +27,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 
 ## A. Waiting on Ammar (Claude can't do these without something from you)
 
-- [x] **A1. Saturday class venue name and booking link.** Done 9 Dec: booking is on Yorigam (£15, or 5 for £70 with no expiry). No venue name on purpose: the room changes while you look for a permanent one, so the site says Marylebone and the address goes in the WhatsApp group. Level wording still unconfirmed.
+- [x] **A1. Saturday class venue name and booking link.** Done 9 Dec: booking is on Yorigam (£15, or 5 for £70 with no expiry). No venue name on purpose: the room changes while you look for a permanent one, so the site says Marylebone and the address goes in the WhatsApp group. Level confirmed 10 Dec: some yoga experience, not a beginners' class.
 - [ ] **A2. A photo of you teaching one student in the loft studio.** The single biggest gap on
       `/private-sessions`; the hero uses the studio photo until then.
 - [ ] **A3. A photo of you teaching from the front of a class** for the homepage (it uses the
@@ -36,6 +36,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 - [ ] **A5. Bookings-opened date for each new event** (`src/data/bookingsOpened.js`), for
       Google's event data.
 - [ ] **A6. A second free video** for `/practice`, when you record one.
+- [ ] **A8. Reviews from past retreat or bootcamp guests**, for `/norfolk-retreat` (Ammar is collecting).
 - [ ] **A7. Retire the old Supabase `default` secret key.** Planned job in `CLAUDE.md` item 1:
       you create a new key, Claude moves the 7 functions to it, you test `/admin`, then you
       delete the old key. Then delete `SUPABASE_ACCESS_TOKEN` from `.env` and supabase.com.
@@ -51,6 +52,9 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
       and in the review as "a new page, later"). **Paused by Ammar, 10 Dec.**
 - [ ] **B7. Once Norfolk sells out:** swap the strip to "Sold out", keep the page as a
       past-event page after May. Announce the next retreat only when you say so.
+
+- [x] **B8. Content fixes, 10 Dec.** Saturday booking, pack price, cancellation (2 hours, paid class rolls on), props and level on the FAQ, /saturday-class, homepage and /schedule; private sessions' payment, 24-hour notice, no-expiry pack and clothing; Indian descent and Hong Kong moved into the About opening; Sivananda training year corrected to 2021; sentence-case headings.
+- [ ] **B9. Once there are Google reviews, show the star rating near the top of the homepage** (after C2).
 
 ## C. Off the site (you do these; Claude can draft text or check)
 

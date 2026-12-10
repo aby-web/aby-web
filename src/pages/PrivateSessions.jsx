@@ -224,7 +224,8 @@ export default function PrivateSessions() {
                 </div>
               ))}
             </dl>
-            <p className="text-base text-[#5C4A36] mt-4">Prices last updated {longDate(PRICES_UPDATED)}.</p>
+            <p className="text-base text-[#5C4A36] mt-4">Pay by bank transfer or cash. To cancel or move a session, please give at least 24 hours' notice.</p>
+            <p className="text-base text-[#5C4A36] mt-2">Prices last updated {longDate(PRICES_UPDATED)}.</p>
           </div>
         </section>
 

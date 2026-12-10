@@ -21,7 +21,7 @@ import { YORIGAM_URL } from '../data/classes';
  */
 
 const TRAINING = [
-  '200-hour teacher training at Sivananda Kutir in the Himalayas (2022)',
+  '200-hour teacher training at Sivananda Kutir in the Himalayas (2021)',
   'Rocket, with David Kyle',
   'Alignment and assists, with Stewart Gilchrist, whose classes I assist',
   'Ongoing study with Emi Tull, a Dharma teacher',
@@ -64,7 +64,7 @@ export default function About() {
                 I'm Ammar. I teach strong, precise yoga in London.
               </h1>
               <p className={TEXT.body}>
-                I came to yoga as a competitive swimmer and powerlifter, so I teach the way an athlete trains: specific skills, clear progressions, steady effort. Two ten-day Vipassana courses changed what I think the effort is for. The work is physical; the point is a calm, attentive mind.
+                I am of Indian descent and was raised in Hong Kong. I came to yoga as a competitive swimmer and powerlifter, so I teach the way an athlete trains: specific skills, clear progressions, steady effort. Two ten-day Vipassana courses changed what I think the effort is for. The work is physical; the point is a calm, attentive mind.
               </p>
             </div>
           </div>
@@ -105,9 +105,6 @@ export default function About() {
             <div>
               <p className={`${TEXT.eyebrow} mb-4`}>Training</p>
               <h2 className="text-3xl font-light text-[#1C1410] mb-6">Where I trained</h2>
-              <p className={`${TEXT.body} mb-6`}>
-                I am of Indian descent and was raised in Hong Kong.
-              </p>
               <ul className="border-t border-[#C9B99A]">
                 {TRAINING.map((item) => (
                   <li key={item} className="py-3 border-b border-[#C9B99A] text-[17px] text-[#1C1410]">{item}</li>
