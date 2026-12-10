@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
-export default function VacationBanner() {
+// reserveSpace: hold room at the top of the page for the banner. Off on the
+// homepage, whose hero photo is meant to run under the bar.
+export default function VacationBanner({ reserveSpace = true }) {
   const [bannerInfo, setBannerInfo] = useState(null);
   const [bannerHeight, setBannerHeight] = useState(0);
   const bannerRef = useRef(null);
@@ -11,10 +13,16 @@ export default function VacationBanner() {
     fetchUpcomingVacation();
   }, []);
 
+  // Measure the banner, and again whenever its height changes (rotating a
+  // phone, resizing a window), so the menu bar and the page sit below it.
   useEffect(() => {
-    if (bannerRef.current) {
-      setBannerHeight(bannerRef.current.offsetHeight);
-    }
+    const el = bannerRef.current;
+    if (!el) return;
+    const measure = () => setBannerHeight(el.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [bannerInfo]);
 
   const fetchUpcomingVacation = async () => {
@@ -63,13 +71,22 @@ export default function VacationBanner() {
           {' '}while I'm away.
         </p>
       </div>
-      {/* Add CSS to push fixed nav down using measured banner height */}
+      {/* The banner is fixed, so it takes no room on the page by itself. Push
+          the fixed menu bar (and the phone menu under it) down by the banner's
+          height, and hold the same space at the top of the page, so the banner
+          and the menu bar never cover the page's first lines. */}
       {bannerHeight > 0 && (
-        <style>{`
-          nav.fixed {
-            top: ${bannerHeight}px !important;
-          }
-        `}</style>
+        <>
+          <style>{`
+            nav.fixed {
+              top: ${bannerHeight}px !important;
+            }
+            #mobile-menu {
+              top: ${bannerHeight + 72}px !important;
+            }
+          `}</style>
+          {reserveSpace && <div aria-hidden="true" style={{ height: bannerHeight }} />}
+        </>
       )}
     </>
   );

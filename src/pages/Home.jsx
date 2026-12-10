@@ -171,7 +171,7 @@ export default function Home() {
       </Helmet>
 
       <Nav />
-      <VacationBanner />
+      <VacationBanner reserveSpace={false} />
       <main>
         <Hero />
         <ProofStrip />
