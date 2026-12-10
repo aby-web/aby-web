@@ -48,8 +48,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 - [x] **B4. "Last updated" dates** Done 9 Dec: /schedule shows its last-updated date (`SCHEDULE_UPDATED` in classes.js) and the private prices show theirs (`PRICES_UPDATED` in privateSessions.js). Change them by hand when those change.
 - [x] **B5. Search data:** Checked 9 Dec: studios, training and prices match the site; the Saturday 5-class pack was added.
 - [ ] **B6. Handstand coaching page** (`/handstand-coaching`, planned in `SEO_TASKS.md` Phase 4
-      and in the review as "a new page, later"). Needs your OK on the copy, prices and whether
-      it's worth a menu slot.
+      and in the review as "a new page, later"). **Paused by Ammar, 10 Dec.**
 - [ ] **B7. Once Norfolk sells out:** swap the strip to "Sold out", keep the page as a
       past-event page after May. Announce the next retreat only when you say so.
 

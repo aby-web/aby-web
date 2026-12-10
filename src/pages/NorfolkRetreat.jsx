@@ -176,17 +176,13 @@ export default function NorfolkRetreat() {
             {[
               ['6–9 May 2027', 'Thursday to Sunday, 3 nights'],
               ['Norfolk, UK', '2 hours away from London'],
+              ['£825', 'Last bed: ensuite twin'],
             ].map(([head, sub]) => (
               <div key={head} className="border-t border-[#1C1410]/70 pt-3">
                 <p className="text-lg text-[#1C1410]">{head}</p>
                 <p className="text-base text-[#5C4A36]">{sub}</p>
               </div>
             ))}
-            <div className="border-t border-[#1C1410]/70 pt-3">
-              <p className="text-lg text-[#1C1410]"><PlacesLine /></p>
-              <div className="mt-2 mb-1"><PlacesDots /></div>
-              <p className="text-base text-[#5C4A36]">Last bed: ensuite twin</p>
-            </div>
           </div>
 
           <p className="text-[17px] text-[#5C4A36] leading-relaxed max-w-3xl mb-10">
