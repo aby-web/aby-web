@@ -5,21 +5,22 @@ import Footer from '../components/Footer';
 import { personRef } from '../data/schema';
 import { NORFOLK_BOOKINGS_OPENED } from '../data/bookingsOpened';
 import { btn } from '../components/ui';
+import { EVENT_EXTRAS, NORFOLK_SLUG } from '../data/eventExtras';
 
 // Spring Yoga Immersion 2027, from the pre-launch brochure (Google Drive:
 // Yoga/Retreats/Norfolk 2027). ina-ammar.webp is from the original photo; the rest are cropped from the brochure pages,
 // so they top out around 400–1360px wide; swap in the originals if they turn up.
 
 const IMG = '/images/norfolk-2027';
-const BOOK_URL = 'https://yorigam.com/book/0598a6673f16f55fa16313fc144b9453';
+// Places and the booking link are set in src/data/eventExtras.js (one place
+// for the retreat page, the homepage card and /events).
+const { places: PLACES, booked: BOOKED, bookUrl: BOOK_URL } = EVENT_EXTRAS[NORFOLK_SLUG];
 
 const DESCRIPTION =
   'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. One place left.';
 
 // The one place still free (December 2026). The other rooms are full.
 const LAST_SPOT = 'Last spot: 1 bed in a twin shared room with ensuite, £825';
-const PLACES = 10;
-const BOOKED = 9;
 
 // "10 places" struck through, then how many are booked and left.
 const PlacesLine = ({ dark = false }) => (

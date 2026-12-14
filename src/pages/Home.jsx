@@ -10,7 +10,8 @@ import { SaturdayCard, NextClasses } from '../components/WeekSchedule';
 import { BTN, TEXT } from '../components/ui';
 import { PRICE_60 } from '../data/privateSessions';
 import { SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, longDate } from '../data/classes';
-import { eventPath, useEvents } from '../lib/events';
+import { useEvents } from '../lib/events';
+import EventCard from '../components/EventCard';
 import useToday from '../lib/useToday';
 import { person, business } from '../data/schema';
 
@@ -119,33 +120,25 @@ function NextClassesSection() {
   );
 }
 
-// The next events, from the events list (built in, then refreshed on load).
-function NextEvents() {
+// The next events, straight after the two offers: each a card with price,
+// status and a Book button, so price and booking are one tap from here.
+function ComingUp() {
   const { events } = useEvents();
   const today = useToday();
   const upcoming = (events || []).filter((e) => e.date >= today).slice(0, 3);
   if (upcoming.length === 0) return null;
 
   return (
-    <section className="bg-[#F4EFE6] px-8 md:px-12 py-12 md:py-18">
-      <div className="max-w-4xl mx-auto">
+    <section className="bg-[#EAE0CF] px-8 md:px-12 py-12 md:py-18">
+      <div className="max-w-6xl mx-auto">
         <p className={`${TEXT.eyebrow} mb-4`}>Events & retreats</p>
         <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-8 md:mb-10">Coming up</h2>
-        <ul className="border-t border-[#C9B99A]">
+        <div className="grid md:grid-cols-2 gap-5 md:gap-8">
           {upcoming.map((event) => (
-            <li key={event.id} className="border-b border-[#C9B99A]">
-              <a href={eventPath(event)} className="flex items-center justify-between gap-6 py-5 group">
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.12em] text-[#785E3D] mb-1">{longDate(event.date)}</span>
-                  <span className="block text-2xl font-light text-[#1C1410] group-hover:text-[#785E3D] transition-colors">{event.title}</span>
-                  <span className="block text-[16px] text-[#5C4A36]">{event.location}</span>
-                </span>
-                <span aria-hidden="true" className="text-[#785E3D]">→</span>
-              </a>
-            </li>
+            <EventCard key={event.id} event={event} />
           ))}
-        </ul>
-        <a href="/events" className={`${BTN.secondary} mt-8 md:mt-10`}>All events and retreats</a>
+        </div>
+        <a href="/events" className={`${BTN.secondary} w-full sm:w-auto mt-8 md:mt-10`}>All events and retreats</a>
       </div>
     </section>
   );
@@ -171,10 +164,10 @@ export default function Home() {
         <Hero />
         <ProofStrip />
         <Offers />
+        <ComingUp />
         <Testimonials page="home" heading="What students say" />
         <About />
         <NextClassesSection />
-        <NextEvents />
       </main>
       <Footer />
     </div>

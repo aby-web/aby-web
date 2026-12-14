@@ -15,6 +15,7 @@ export { llmsText } from './data/llms.js'
 // The same fetch the browser uses: public key, public columns only.
 export { fetchEvents, eventPath } from './lib/events.jsx'
 export { EVENT_BOOKINGS_OPENED } from './data/bookingsOpened.js'
+export { EVENT_EXTRAS } from './data/eventExtras.js'
 
 // Load every page's code before anything is rendered.
 export const prepare = preloadAllRoutes

@@ -38,7 +38,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DIST = join(ROOT, 'dist');
 
-const { render, prepare, pageFileFor, pages, SITE, londonToday, fetchEvents, eventPath, llmsText, EVENT_BOOKINGS_OPENED } =
+const { render, prepare, pageFileFor, pages, SITE, londonToday, fetchEvents, eventPath, llmsText, EVENT_BOOKINGS_OPENED, EVENT_EXTRAS } =
   await import(pathToFileURL(join(ROOT, 'dist-ssr', 'entry-server.js')).href);
 
 // Each page's code is its own chunk; load them all before rendering.
@@ -210,8 +210,11 @@ for (const page of pages.filter((p) => p.prerender)) {
   writePage(page.path === '/events' || page.path === '/' ? { ...page, events } : page);
 }
 
-// One page per event, built with just that event.
-for (const event of events) {
+// One page per event, built with just that event. An event with its own full
+// page (EVENT_EXTRAS[slug].page, e.g. the Norfolk retreat) gets none: its
+// /events/<slug> address redirects to that page (vercel.json).
+const ownPage = (e) => !!EVENT_EXTRAS[e.slug]?.page;
+for (const event of events.filter((e) => !ownPage(e))) {
   writePage({ path: eventPath(event), index: true, events: [event] });
 }
 
@@ -227,7 +230,7 @@ const sitemapEntries = [
   ...pages
     .filter((p) => p.sitemap && p.index && p.prerender)
     .map((p) => ({ loc: p.path === '/' ? `${SITE}/` : `${SITE}${p.path}`, lastmod: p.updated })),
-  ...events.map((e) => ({ loc: `${SITE}${eventPath(e)}` })),
+  ...events.filter((e) => !ownPage(e)).map((e) => ({ loc: `${SITE}${eventPath(e)}` })),
 ];
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +

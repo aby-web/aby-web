@@ -8,6 +8,7 @@
  * site. Links go to pages on the site; the WhatsApp links stay on the pages.
  */
 import { SITE } from './pages';
+import { eventLink } from './eventExtras';
 import { PRICE_60, PRICE_75, PACK_SIZE, PACK_DISCOUNT } from './privateSessions';
 import {
   SATURDAY_PAGE,
@@ -66,7 +67,7 @@ export function llmsText({ events, today }) {
     '## Upcoming events and retreats',
     '',
     ...(upcoming.length
-      ? upcoming.map((e) => `- ${longDate(e.date)}: ${e.title}, ${e.location}. ${SITE}/events/${e.slug}`)
+      ? upcoming.map((e) => `- ${longDate(e.date)}: ${e.title}, ${e.location}. ${SITE}${eventLink(e)}`)
       : ['- None scheduled at the moment.']),
     `- All events, including past ones: ${SITE}/events`,
     `- Spring Yoga Immersion, a three-night retreat in Norfolk, 6–9 May 2027. One place left: a bed in a twin shared room with ensuite, £825. ${SITE}/norfolk-retreat`,

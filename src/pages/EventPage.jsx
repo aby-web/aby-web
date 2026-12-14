@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import PageMeta from '../components/PageMeta';
 import Nav from '../components/Nav';
@@ -12,6 +12,7 @@ import { personRef } from '../data/schema';
 import { eventOffers, eventPath, eventPriceText, useEvents } from '../lib/events';
 import useToday from '../lib/useToday';
 import { EVENT_BOOKINGS_OPENED } from '../data/bookingsOpened';
+import { EVENT_EXTRAS, eventBookUrl, eventStatus } from '../data/eventExtras';
 
 // One event, at /events/<slug>.
 //
@@ -34,6 +35,12 @@ export default function EventPage() {
   const today = useToday();
 
   const event = events?.find((e) => e.slug === slug);
+
+  // An event with its own full page (the Norfolk retreat) has one address:
+  // vercel.json redirects /events/<slug> there, and so does this, for a
+  // visit that arrives inside the app.
+  const fullPage = EVENT_EXTRAS[slug]?.page;
+  if (fullPage) return <Navigate to={fullPage} replace />;
 
   if (!event) {
     // Not in the list we have. Once the current list has loaded, it doesn't exist.
@@ -59,6 +66,8 @@ export default function EventPage() {
   const description = summary(event);
   // Shown on the page and given to search engines, for events still to come.
   const price = isPast ? null : eventPriceText(event);
+  const status = isPast ? null : eventStatus(event);
+  const book = isPast || infoLink ? null : eventBookUrl(event);
   // Only where Ammar has given the day bookings opened (src/data/bookingsOpened.js).
   const offers = isPast
     ? null
@@ -117,26 +126,39 @@ export default function EventPage() {
             ← All events
           </a>
 
-          {event.image_url && (
-            <img
-              src={event.image_url}
-              alt={`Photo for ${event.title} at ${event.location}, ${longDate(event.date)}`}
-              className="w-full max-h-[480px] object-cover rounded-lg mt-4 mb-10"
-            />
-          )}
-
-          <p className="text-xs uppercase tracking-[0.15em] text-[#785E3D] mb-4">
+          {/* Date, title, place, then price and the Book button, so they are on
+              the first screen on a phone; the photo comes after. */}
+          <p className="text-xs uppercase tracking-[0.15em] text-[#785E3D] mt-4 mb-4">
             {date}
             {isPast ? ' · Past event' : ''}
           </p>
           <h1 className="text-4xl sm:text-5xl font-light leading-tight text-[#1C1410] mb-4">
             {event.title}
           </h1>
-          <p className="text-lg text-[#1C1410] mb-8">
+          <p className="text-lg text-[#1C1410] mb-5">
             {event.location}
             {venue && <span className="block text-[16px] text-[#5C4A36]">{venue.line}</span>}
-            {price && <span className="block text-[16px] text-[#5C4A36]">{price}</span>}
           </p>
+          {(status || price) && (
+            <p className="text-[17px] text-[#1C1410] mb-6">
+              {status && <span className="font-medium text-[#785E3D]">{status}</span>}
+              {status && price && ' · '}
+              {price}
+            </p>
+          )}
+          {book && (
+            <a href={book} target="_blank" rel="noopener noreferrer" className={`${BTN.primary} w-full sm:w-auto mb-10`}>
+              {event.button_label && event.button_label !== 'Details' ? event.button_label : 'Book your place'}
+            </a>
+          )}
+
+          {event.image_url && (
+            <img
+              src={event.image_url}
+              alt={`Photo for ${event.title} at ${event.location}, ${longDate(event.date)}`}
+              className="w-full max-h-[480px] object-cover rounded-lg mb-10"
+            />
+          )}
 
           {event.description && (
             <p className={`${TEXT.body} mb-10 whitespace-pre-wrap`}>
@@ -157,9 +179,9 @@ export default function EventPage() {
           ) : infoLink ? (
             <a href={infoLink} className={BTN.primary}>{event.button_label || 'Details'}</a>
           ) : (
-            event.booking_link && (
-              <a href={event.booking_link} target="_blank" rel="noopener noreferrer" className={BTN.primary}>
-                {event.button_label || 'Secure Your Spot'}
+            book && (
+              <a href={book} target="_blank" rel="noopener noreferrer" className={BTN.primary}>
+                {event.button_label && event.button_label !== 'Details' ? event.button_label : 'Book your place'}
               </a>
             )
           )}

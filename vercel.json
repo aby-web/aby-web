@@ -19,6 +19,16 @@
       "source": "/how-privates-work/",
       "destination": "/private-sessions#how-it-works",
       "permanent": true
+    },
+    {
+      "source": "/events/spring-yoga-immersion-may-2027",
+      "destination": "/norfolk-retreat",
+      "permanent": true
+    },
+    {
+      "source": "/events/spring-yoga-immersion-may-2027/",
+      "destination": "/norfolk-retreat",
+      "permanent": true
     }
   ],
   "rewrites": [

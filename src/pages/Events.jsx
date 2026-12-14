@@ -6,47 +6,28 @@ import Footer from '../components/Footer';
 import { longDate } from '../data/classes';
 import { BTN, TEXT } from '../components/ui';
 import { SITE } from '../data/pages';
-import { eventPath, useEvents } from '../lib/events';
+import { useEvents } from '../lib/events';
+import EventCard from '../components/EventCard';
+import { eventLink } from '../data/eventExtras';
 import useToday from '../lib/useToday';
 
-// The events list. Each card links to the event's own page (/events/<slug>).
-// The list is written into the page at build time and refreshed from Supabase
+// The events list. Upcoming events are cards with price, status and a Book
+// button (src/components/EventCard.jsx); past events are a short list. The
+// list is written into the page at build time and refreshed from Supabase
 // once the page has loaded; see src/lib/events.jsx.
 
-function EventCard({ event }) {
+function PastEvent({ event }) {
   return (
-    <a
-      href={eventPath(event)}
-      className="block bg-[#F4EFE6] border border-[#C9B99A] rounded-md overflow-hidden hover:border-[#785E3D] transition-colors"
-    >
-      {event.image_url ? (
-        <div className="relative h-56 w-full">
-          <img
-            src={event.image_url}
-            alt={`Photo for ${event.title} at ${event.location}, ${longDate(event.date)}`}
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1410]/20 to-transparent"></div>
-        </div>
-      ) : (
-        <div className="h-56 bg-gradient-to-br from-[#785E3D] to-[#6B5740]" />
-      )}
-      <div className="p-6">
-        <p className="text-xs uppercase tracking-wide text-[#785E3D] mb-2">
-          {longDate(event.date)}
-        </p>
-        <h3 className="text-2xl font-light text-[#1C1410] mb-3">
-          {event.title}
-        </h3>
-        <p className="text-base text-[#5C4A36] mb-2">
-          {event.location}
-        </p>
-        <p className="text-xs text-[#785E3D] mt-4">
-          Details →
-        </p>
-      </div>
-    </a>
+    <li className="border-b border-[#C9B99A]">
+      <a href={eventLink(event)} className="flex items-center justify-between gap-6 py-4 group">
+        <span>
+          <span className="block text-xs uppercase tracking-[0.12em] text-[#785E3D] mb-1">{longDate(event.date)}</span>
+          <span className="block text-xl font-light text-[#1C1410] group-hover:text-[#785E3D] transition-colors">{event.title}</span>
+          <span className="block text-base text-[#5C4A36]">{event.location}</span>
+        </span>
+        <span aria-hidden="true" className="text-[#785E3D]">→</span>
+      </a>
+    </li>
   );
 }
 
@@ -65,7 +46,7 @@ export default function Events() {
     "itemListElement": upcomingEvents.map((event, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "url": `${SITE}${eventPath(event)}`,
+      "url": `${SITE}${eventLink(event)}`,
       "name": event.title
     }))
   } : null;
@@ -113,7 +94,7 @@ export default function Events() {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {upcomingEvents.map((event) => (
-                    <EventCard key={event.id} event={event} />
+                    <EventCard key={event.id} event={event} photo />
                   ))}
                 </div>
               </div>
@@ -127,11 +108,11 @@ export default function Events() {
                 <h2 className="text-3xl font-light text-[#1C1410] mb-8">
                   Past events
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <ul className="border-t border-[#C9B99A] max-w-3xl">
                   {pastEvents.map((event) => (
-                    <EventCard key={event.id} event={event} />
+                    <PastEvent key={event.id} event={event} />
                   ))}
-                </div>
+                </ul>
               </div>
             </section>
           )}
