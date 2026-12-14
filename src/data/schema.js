@@ -30,7 +30,7 @@ const SIVANANDA = { '@type': 'Organization', name: 'Sivananda Kutir' };
 // Ammar's training, as he corrected it for the About page (14 Dec 2026). Only
 // the Sivananda course is listed below as a credential.
 export const TRAINING_SUMMARY =
-  'Trained at Sivananda Kutir (200-hour teacher training, 2021) and in Rocket with David Kyle; has assisted Stewart Gilchrist, and continues to study with his mentors Stewart Gilchrist and Emi Tull.';
+  'Trained in classical hatha yoga at Sivananda Kutir in the Himalayas, in Rocket with David Kyle, and in alignment and assists with Stewart Gilchrist.';
 
 export const person = {
   '@type': 'Person',
@@ -61,7 +61,7 @@ export const person = {
     {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'certificate',
-      name: '200-hour yoga teacher training',
+      name: 'Classical hatha yoga teacher training',
       recognizedBy: SIVANANDA,
     },
   ],

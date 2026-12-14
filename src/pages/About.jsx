@@ -13,7 +13,8 @@ import { YORIGAM_URL } from '../data/classes';
  * /about — who Ammar is, his training and where he teaches.
  *
  * The opening is the "New copy: About opening" from docs/site-review.md. The
- * training list is as Ammar corrected it on 14 Dec 2026. "Where I teach" lists
+ * training list is as Ammar corrected it on 14 Dec 2026 (no hours or year;
+ * he no longer assists Stewart Gilchrist; no named ongoing mentors). "Where I teach" lists
  * only where he teaches now (the 'previously' line was removed 14 Dec 2026).
  *
  * Each fact appears once: the swimming, powerlifting and Vipassana background
@@ -21,10 +22,9 @@ import { YORIGAM_URL } from '../data/classes';
  */
 
 const TRAINING = [
-  '200-hour teacher training at Sivananda Kutir in the Himalayas (2021)',
+  'Classical hatha yoga teacher training at Sivananda Kutir in the Himalayas',
   'Rocket, with David Kyle',
-  'Assisted Stewart Gilchrist in his classes',
-  'Ongoing study with my mentors, Stewart Gilchrist and Emi Tull',
+  'Alignment and assists, with Stewart Gilchrist',
 ];
 
 export default function About() {
@@ -110,6 +110,9 @@ export default function About() {
                   <li key={item} className="py-3 border-b border-[#C9B99A] text-[17px] text-[#1C1410]">{item}</li>
                 ))}
               </ul>
+              <p className={`${TEXT.body} mt-6`}>
+                I'm still a student. I train in movement well beyond yoga, and learn from mentors in everything from asana to handstands.
+              </p>
             </div>
             <div>
               <p className={`${TEXT.eyebrow} mb-4`}>Teaching</p>

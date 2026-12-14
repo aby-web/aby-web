@@ -266,7 +266,7 @@ export default function CV() {
             {/* PROFILE */}
             <div className="section profile">
               <div className="section-label">Profile</div>
-              <p>I came to teaching through practice, not through a plan. During the pandemic I began teaching colleagues out of a clear need for grounded, accessible movement. When restrictions lifted I formalised my training, completing my 200-hour teacher training in the Himalayas, then continued to deepen my practice under Stewart Gilchrist and Emi Tull. The certification was a deepening, not a beginning.</p>
+              <p>I came to teaching through practice, not through a plan. During the pandemic I began teaching colleagues out of a clear need for grounded, accessible movement. When restrictions lifted I formalised my training, completing my 200-hour teacher training in the Himalayas, then continued to deepen my practice through further training. The certification was a deepening, not a beginning.</p>
               <p>My background is in competitive swimming and powerlifting. That shapes how I teach: technically precise, biomechanics-led, and built around what the body can sustain long term. Strength, for me, is not the goal. It is what makes everything else possible.</p>
             </div>
 
