@@ -10,7 +10,7 @@
 
 // When the timetable last changed; shown on /schedule. Change it by hand
 // whenever you edit the schedule or the Saturday class details.
-export const SCHEDULE_UPDATED = '2026-12-09';
+export const SCHEDULE_UPDATED = '2026-12-14';
 
 // ── Ammar's Saturday class ────────────────────────────────────────────────
 // Everything about the class is set here and read by /saturday-class, the
@@ -101,7 +101,8 @@ export const schedule = [
       // "Flo" not "Flow" — named after the studio.
       { day: 'Monday', time: '07:15', name: 'Flo' },
       { day: 'Thursday', time: '16:30', name: 'Handstands' },
-      { day: 'Saturday', time: '09:15', name: 'Power (75)' },
+      { day: 'Saturday', time: '08:00', name: 'Experienced (75)' },
+      { day: 'Saturday', time: '09:30', name: 'Power (60)' },
     ],
   },
   {

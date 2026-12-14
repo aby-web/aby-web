@@ -55,7 +55,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 
 - [x] **B8. Content fixes, 10 Dec.** Saturday booking, pack price, cancellation (2 hours, paid class rolls on), props and level on the FAQ, /saturday-class, homepage and /schedule; private sessions' payment, 24-hour notice, no-expiry pack and clothing; Indian descent and Hong Kong moved into the About opening; Sivananda training year corrected to 2021; sentence-case headings.
 - [x] **B10. Phone review fixes, 14 Dec.** Own Saturday class lined up with the other rows (with a "My own class" label); bigger About portrait; solid phone menu; "Teaching since 2021. Over 12 classes a week."; full-width photos on the two offer cards; no iPhone auto-link on the footer address; "Class details" button, and both schedule buttons full width on phones; hero photo starts below the menu bar. `/schedule` redesigned: each class is a row with its own Book link, today is marked, the separate studio block is gone. Checked at 360, 390 and 430px.
-- [ ] **B11. Class times:** Ammar says some times in `src/data/classes.js` are wrong; waiting for the correct list.
+- [x] **B11. Class times:** Done 14 Dec: Saturday at Flo is now 08:00 Experienced (75 min) and 09:30 Power (60 min), replacing 09:15 Power (75).
 - [ ] **B9. Once there are Google reviews, show the star rating near the top of the homepage** (after C2).
 
 ## C. Off the site (you do these; Claude can draft text or check)
