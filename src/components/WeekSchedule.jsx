@@ -82,7 +82,9 @@ function ClassRow({ c, note }) {
   const start = c.time.split('–')[0];
   const external = /^https?:/.test(c.url);
   return (
-    <li className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4">
+    // Ammar's own class: a soft warm tint and a thin accent bar down the left,
+    // so it draws the eye without competing with today's highlight.
+    <li className={`flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 ${c.own ? 'bg-[#E9DCC4] shadow-[inset_4px_0_0_#785E3D]' : ''}`}>
       <p className="w-14 sm:w-16 shrink-0 tabular-nums">
         <span className="block text-[17px] text-[#1C1410]">{start}</span>
         {mins && <span className="block text-[13px] text-[#5C4A36]">{mins} min</span>}

@@ -82,7 +82,7 @@ function Offers() {
           look={BTN.primary}
           label="About private sessions"
         >
-          From £{PRICE_60}. In my loft studio in West Hampstead, online, or at your home. Complete beginners welcome.
+          Built around you, whatever your level. In my West Hampstead studio, online, or at your home. From £{PRICE_60}.
         </OfferCard>
         <OfferCard
           href={SATURDAY_PAGE}
