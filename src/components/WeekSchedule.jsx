@@ -1,4 +1,4 @@
-import { weekByDay, nextClassDays, studios, shortDate, SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, saturdayWhere, SATURDAY_VENUE_NAME } from '../data/classes';
+import { weekByDay, nextClassDays, classParts, WEEK, shortDate, SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, saturdayWhere, SATURDAY_VENUE_NAME } from '../data/classes';
 import useToday from '../lib/useToday';
 import { BTN, TEXT, btn } from './ui';
 
@@ -37,32 +37,33 @@ export function SaturdayCard({ photo = true }) {
             {saturdayWhere()}.{SATURDAY_VENUE_NAME ? '' : ' The exact address is shared in the WhatsApp group.'} Bring your own mat.
           </p>
         )}
-        <span className={`${BTN.primaryOnDark} group-hover:bg-white`}>Class details and how to join</span>
+        <span className={`${BTN.primaryOnDark} w-full sm:w-auto group-hover:bg-white`}>Class details</span>
       </div>
     </a>
   );
 }
 
-// One class on one line: time, name, where. `short` leaves the area off.
-function ClassLine({ c, short = false, note = null }) {
-  const line = (
-    <>
-      <span className="tabular-nums text-[#1C1410]">{c.time}</span>
-      <span className="text-[#1C1410]"> · {c.name}</span>
-      <span className="text-[#5C4A36]">
-        {' '}· {c.own ? `My own class, ${c.area}` : short ? c.studio : `${c.studio}, ${c.area}`}
-      </span>
-      {note && <span className="text-[#785E3D]"> · {note}</span>}
-    </>
+// A small label for Ammar's own class, so it stands out from the studio
+// classes without being set apart from the rest of the day.
+function OwnLabel() {
+  return (
+    <span className="inline-block align-middle whitespace-nowrap rounded-full bg-[#2A1E16] px-2.5 py-0.5 text-xs uppercase tracking-[0.08em] text-[#F4EFE6]">
+      My own class
+    </span>
   );
+}
+
+// One class on one line, for the homepage: time, name, where.
+function ClassLine({ c }) {
   return (
     <li className="text-[16px] leading-snug">
-      {c.own ? (
-        <a href={SATURDAY_PAGE} className="inline-block border-l-2 border-[#785E3D] pl-3 hover:bg-[#EAE0CF] transition-colors">
-          {line}
+      <span className="tabular-nums text-[#1C1410]">{c.time}</span>
+      <span className="text-[#1C1410]"> · {c.name}</span>
+      <span className="text-[#5C4A36]"> · {c.own ? c.area : c.studio}</span>
+      {c.own && (
+        <a href={SATURDAY_PAGE} aria-label="My own class: the Saturday class page" className="ml-2 hover:opacity-80">
+          <OwnLabel />
         </a>
-      ) : (
-        line
       )}
     </li>
   );
@@ -71,31 +72,73 @@ function ClassLine({ c, short = false, note = null }) {
 const rowClass = 'grid grid-cols-[5.5rem_1fr] sm:grid-cols-[9rem_1fr] gap-x-4 py-4 border-b border-[#C9B99A]';
 const dayClass = 'text-xs uppercase tracking-[0.12em] text-[#785E3D] pt-1';
 
-// Monday to Sunday, for the schedule page.
+// 'Monday' for '2026-12-14'.
+const weekdayOf = (iso) => WEEK[(new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7];
+
+// One class on the schedule page: start time, name and length, studio and
+// area, and its own "Book" link to wherever that class is booked.
+function ClassRow({ c, note }) {
+  const { title, mins } = classParts(c.name);
+  const start = c.time.split('–')[0];
+  const external = /^https?:/.test(c.url);
+  return (
+    <li className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4">
+      <p className="w-14 sm:w-16 shrink-0 tabular-nums">
+        <span className="block text-[17px] text-[#1C1410]">{start}</span>
+        {mins && <span className="block text-[13px] text-[#5C4A36]">{mins} min</span>}
+      </p>
+      <div className="flex-1 min-w-0">
+        <p className="text-[17px] leading-snug text-[#1C1410]">
+          {c.own ? <a href={SATURDAY_PAGE} className="underline underline-offset-4 decoration-[#C9B99A] hover:decoration-[#1C1410]">{title}</a> : title}
+        </p>
+        <p className="text-base leading-snug text-[#5C4A36]">{c.own ? c.area : `${c.studio}, ${c.area}`}</p>
+        {c.own && <p className="mt-1.5"><OwnLabel /></p>}
+        {note && <p className="text-base leading-snug text-[#785E3D]">{note}</p>}
+      </div>
+      <a
+        href={c.url}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        aria-label={`Book ${title}, ${c.day} ${start}, ${c.own ? 'my own class' : `at ${c.studio}`}`}
+        className={`${btn(c.own ? 'primary' : 'secondary', 'sm')} shrink-0`}
+      >
+        Book
+      </a>
+    </li>
+  );
+}
+
+// Monday to Sunday, for the schedule page: each day a card, each class a row
+// with its own booking link. Today's card is marked.
 export function WeekByDay() {
   const today = useToday();
+  const todayName = weekdayOf(today);
   return (
-    <dl className="border-t border-[#C9B99A]">
-      {weekByDay(today).map(({ day, classes }) => (
-        <div key={day} className={rowClass}>
-          <dt className={dayClass}>
-            <span className="sm:hidden">{day.slice(0, 3)}</span>
-            <span className="hidden sm:inline">{day}</span>
-          </dt>
-          <dd>
-            <ul className="space-y-3">
+    <div className="space-y-5">
+      {weekByDay(today).map(({ day, classes }) => {
+        const isToday = day === todayName;
+        return (
+          <section
+            key={day}
+            aria-label={isToday ? `${day} (today)` : day}
+            className={`rounded-lg bg-[#F4EFE6] overflow-hidden ${isToday ? 'ring-2 ring-[#785E3D]' : 'border border-[#C9B99A]'}`}
+          >
+            <h3 className={`flex items-center gap-3 px-4 sm:px-6 py-3 text-sm uppercase tracking-[0.12em] ${isToday ? 'bg-[#785E3D] text-[#F4EFE6]' : 'bg-[#E3D7C2] text-[#5C4A36]'}`}>
+              {day}
+              {isToday && <span className="rounded-full bg-[#F4EFE6] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#1C1410]">Today</span>}
+            </h3>
+            <ul className="divide-y divide-[#C9B99A]">
               {classes.map((c) => (
-                <ClassLine
+                <ClassRow
                   key={c.time + c.name}
                   c={c}
-                  note={c.from && today < c.from ? `from ${shortDate(c.from)}` : null}
+                  note={c.from && today < c.from ? `Starts ${shortDate(c.from)}` : null}
                 />
               ))}
             </ul>
-          </dd>
-        </div>
-      ))}
-    </dl>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -110,35 +153,12 @@ export function NextClasses() {
           <dd>
             <ul className="space-y-3">
               {classes.map((c) => (
-                <ClassLine key={c.time + c.name} c={c} short />
+                <ClassLine key={c.time + c.name} c={c} />
               ))}
             </ul>
           </dd>
         </div>
       ))}
     </dl>
-  );
-}
-
-// One booking link per studio.
-export function StudioLinks() {
-  const today = useToday();
-  return (
-    <ul className="grid sm:grid-cols-2 gap-4">
-      {studios(today).map((studio) => (
-        <li key={studio.location} className="border border-[#C9B99A] rounded-md p-5 flex flex-col">
-          <p className="text-xl font-light text-[#1C1410]">{studio.location}</p>
-          <p className="text-[17px] text-[#5C4A36] mb-4">{studio.address || studio.area}</p>
-          <a
-            href={studio.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${btn('secondary', 'sm')} mt-auto self-start`}
-          >
-            Book at {studio.location}
-          </a>
-        </li>
-      ))}
-    </ul>
   );
 }

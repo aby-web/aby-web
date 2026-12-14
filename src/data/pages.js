@@ -44,7 +44,7 @@ const PRIVATE = { prerender: false, index: false, sitemap: false };
 export const pages = [
   {
     path: '/',
-    updated: '2026-12-10',
+    updated: '2026-12-14',
     title: 'Ammar Bass | Yoga Teacher London | Vinyasa, Handstands & Arm Balances',
     description:
       'London yoga teacher specialising in strong vinyasa, handstands and arm balances. Classes at HOME Wellness, BXR, Yogarise, Flo and my own Saturday class in Marylebone. Events and retreats.',
@@ -74,7 +74,7 @@ export const pages = [
   },
   {
     path: '/schedule',
-    updated: '2026-12-10',
+    updated: '2026-12-14',
     title: 'Weekly Yoga Class Schedule in London | Ammar Bass',
     description:
       "Ammar Bass's weekly yoga classes by day: his own Saturday class in Marylebone, and classes at HOME Wellness, Flo, BXR and Yogarise, with a booking link for each studio.",

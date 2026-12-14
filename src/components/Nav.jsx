@@ -42,7 +42,7 @@ export default function Nav({ theme = 'dark' }) {
 
   // On a dark page, or once scrolled (when the bar gets its dark backing),
   // everything in the bar is light. On a light page at the top, it is dark.
-  const onDark = theme === 'dark' || scrolled;
+  const onDark = theme === 'dark' || scrolled || mobileMenuOpen;
   const linkColor = onDark ? 'text-white/85 hover:text-white' : 'text-[#1C1410]/85 hover:text-[#785E3D]';
   const activeColor = onDark ? 'text-white' : 'text-[#785E3D]';
   const logoFilter = onDark ? 'brightness(0) invert(1)' : 'none';
@@ -53,9 +53,10 @@ export default function Nav({ theme = 'dark' }) {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-          scrolled ? 'backdrop-blur-md' : 'bg-transparent'
+          scrolled && !mobileMenuOpen ? 'backdrop-blur-md' : ''
         }`}
-        style={{ backgroundColor: scrolled ? 'rgba(28, 20, 16, 0.85)' : 'transparent' }}
+        // With the phone menu open the bar is solid, so nothing shows through it.
+        style={{ backgroundColor: mobileMenuOpen ? '#1C1410' : scrolled ? 'rgba(28, 20, 16, 0.85)' : 'transparent' }}
         aria-label="Main"
       >
         <div className="max-w-7xl mx-auto px-8 lg:px-12 py-5 flex items-center justify-between gap-6">
@@ -110,13 +111,15 @@ export default function Nav({ theme = 'dark' }) {
         </div>
       </nav>
 
-      {/* Mobile menu, outside <nav> so it doesn't inherit the bar's blur */}
+      {/* Mobile menu, outside <nav> so it doesn't inherit the bar's blur.
+          Solid, and starting right under the bar (84px tall), so the page
+          never shows through. */}
       <div
         id="mobile-menu"
-        className={`min-[1180px]:hidden fixed inset-0 top-[72px] transform transition-transform duration-300 ease-in-out z-[55] overflow-y-auto ${
+        className={`min-[1180px]:hidden fixed inset-0 top-[84px] transform transition-transform duration-300 ease-in-out z-[55] overflow-y-auto ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
-        style={{ backgroundColor: 'rgba(28, 20, 16, 0.96)' }}
+        style={{ backgroundColor: '#1C1410' }}
         inert={!mobileMenuOpen}
       >
         <div className="flex flex-col px-8 py-6">

@@ -3,13 +3,13 @@ import Nav from '../components/Nav';
 import VacationBanner from '../components/VacationBanner';
 import Footer from '../components/Footer';
 import BookCallButton from '../components/BookCallButton';
-import { SaturdayCard, WeekByDay, StudioLinks } from '../components/WeekSchedule';
+import { SaturdayCard, WeekByDay } from '../components/WeekSchedule';
 import { BTN, TEXT } from '../components/ui';
 import { longDate, SCHEDULE_UPDATED } from '../data/classes';
 
 // /schedule — every weekly class, by day. Ammar's own Saturday class comes
-// first and looks different from the studio classes; each studio has one
-// booking link. The timetable itself is in src/data/classes.js.
+// first as a card; then the week, where every class has its own "Book" link
+// to wherever it is booked. The timetable itself is in src/data/classes.js.
 export default function Schedule() {
   return (
     <div className="min-h-screen bg-[#F4EFE6]">
@@ -25,7 +25,7 @@ export default function Schedule() {
               Weekly yoga class schedule
             </h1>
             <p className={`${TEXT.body} max-w-2xl`}>
-              My own class on Saturdays in Marylebone, and weekly classes at HOME Wellness, Flo, BXR and Yogarise. Studio classes are booked with each studio.
+              My own class on Saturdays in Marylebone, and weekly classes at HOME Wellness, Flo, BXR and Yogarise. Tap Book on any class to book it: studio classes are booked with the studio.
             </p>
             <p className="text-base text-[#5C4A36] mt-4">Last updated {longDate(SCHEDULE_UPDATED)}.</p>
           </div>
@@ -37,18 +37,11 @@ export default function Schedule() {
           </div>
         </section>
 
-        <section className="bg-[#EAE0CF] px-8 md:px-12 py-12 md:py-18">
+        {/* Narrower side margins on phones: the day cards have their own padding. */}
+        <section className="bg-[#EAE0CF] px-5 sm:px-8 md:px-12 py-12 md:py-18">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-8">The week, day by day</h2>
+            <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-8 px-3 sm:px-0">The week, day by day</h2>
             <WeekByDay />
-          </div>
-        </section>
-
-        <section className="px-8 md:px-12 py-12 md:py-18">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-3">Book a studio class</h2>
-            <p className={`${TEXT.body} mb-8`}>Each studio takes its own bookings. One link for each:</p>
-            <StudioLinks />
           </div>
         </section>
 

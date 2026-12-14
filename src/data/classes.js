@@ -162,9 +162,18 @@ export function currentSchedule(today = londonToday()) {
 
 export const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+// A class name split into its title and length: 'Vinyasa (75)' gives
+// { title: 'Vinyasa', mins: 75 }; a name without a length gives mins null.
+export function classParts(name) {
+  const m = name.match(/^(.*?)\s*\((\d+)\)$/);
+  return m ? { title: m[1], mins: Number(m[2]) } : { title: name, mins: null };
+}
+
 // The week by day, for the schedule page and the homepage:
-// [{ day, classes: [{ time, name, studio, area, own, from }] }], days with no
-// class left out, each day's classes in time order.
+// [{ day, classes: [{ time, name, studio, area, own, from, url }] }], days
+// with no class left out, each day's classes in time order. `url` is where
+// that class is booked: the studio's booking page, or for the Saturday class
+// its Yorigam page (or the class page if there is no booking link).
 export function weekByDay(today = londonToday()) {
   const all = currentSchedule(today).flatMap((block) =>
     block.classes.map((c) => ({
@@ -172,6 +181,7 @@ export function weekByDay(today = londonToday()) {
       studio: block.own ? 'My own class' : block.location,
       area: block.area,
       own: !!block.own,
+      url: block.own ? SATURDAY_BOOKING_URL || SATURDAY_PAGE : block.url,
     }))
   );
   return WEEK.map((day) => ({

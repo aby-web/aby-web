@@ -20,3 +20,19 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Backup for the format-detection tag: if iOS still turns text into a link
+   (an address, a date), keep it looking like the text around it. */
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
+}
+
+/* Homepage hero photo on phones: the height left on the first screen after
+   the menu bar (84px), any holiday banner and the text block (26rem). */
+@media (max-width: 767px) {
+  .hero-photo {
+    height: calc(100svh - 26rem - 84px - var(--banner-h, 0px));
+  }
+}

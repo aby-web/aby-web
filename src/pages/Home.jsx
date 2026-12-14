@@ -29,7 +29,7 @@ function ProofStrip() {
         />
         <div className="px-8 md:px-12 py-9 md:py-12">
           <p className="text-2xl md:text-3xl font-light leading-snug text-[#F4EFE6] mb-5 md:mb-6">
-            Teaching for over five years. About 12 classes a week.
+            Teaching since 2021. Over 12 classes a week.
           </p>
           <p className={`${TEXT.eyebrowOnDark} mb-3`}>Teaching weekly at</p>
           <p className="text-[17px] leading-relaxed text-[#E5D5B7]">HOME Wellness · BXR · Flo · Yogarise</p>
@@ -39,14 +39,13 @@ function ProofStrip() {
   );
 }
 
-// One offer: photo, what it is, one link. On phones the photo is a small
-// square beside the title, to keep the page short; from tablet width up it is
-// a banner across the top of the card.
+// One offer: photo, what it is, one link. The photo runs across the top of
+// the card at every width.
 function OfferCard({ href, image, alt, width, height, eyebrow, title, look, label, children }) {
   return (
     <a
       href={href}
-      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-4 p-5 md:flex md:flex-col md:items-stretch md:gap-0 md:p-0 border border-[#C9B99A] rounded-lg overflow-hidden hover:border-[#785E3D] transition-colors"
+      className="group flex flex-col border border-[#C9B99A] rounded-lg overflow-hidden hover:border-[#785E3D] transition-colors"
     >
       <img
         loading="lazy"
@@ -54,17 +53,13 @@ function OfferCard({ href, image, alt, width, height, eyebrow, title, look, labe
         alt={alt}
         width={width}
         height={height}
-        className="w-full aspect-square md:aspect-auto md:h-56 object-cover rounded-md md:rounded-none"
+        className="w-full aspect-[3/2] md:aspect-auto md:h-56 object-cover"
       />
-      <div className="contents md:flex md:flex-col md:flex-1 md:p-7">
-        <div>
-          <p className={`${TEXT.eyebrow} mb-2 md:mb-3`}>{eyebrow}</p>
-          <h2 className="text-[28px] md:text-3xl font-light leading-tight text-[#1C1410] md:mb-3">{title}</h2>
-        </div>
-        <div className="col-span-2 md:flex md:flex-col md:flex-1">
-          <p className={`${TEXT.body} mb-5 md:mb-6`}>{children}</p>
-          <span className={`${look} md:mt-auto md:self-start`}>{label}</span>
-        </div>
+      <div className="flex flex-col flex-1 p-6 md:p-7">
+        <p className={`${TEXT.eyebrow} mb-2 md:mb-3`}>{eyebrow}</p>
+        <h2 className="text-[28px] md:text-3xl font-light leading-tight text-[#1C1410] mb-3">{title}</h2>
+        <p className={`${TEXT.body} mb-5 md:mb-6`}>{children}</p>
+        <span className={`${look} mt-auto self-start`}>{label}</span>
       </div>
     </a>
   );
@@ -118,7 +113,7 @@ function NextClassesSection() {
         <div className="mt-8">
           <SaturdayCard photo={false} />
         </div>
-        <a href="/schedule" className={`${BTN.secondary} mt-8`}>See the full schedule</a>
+        <a href="/schedule" className={`${BTN.secondary} w-full sm:w-auto mt-8`}>See the full schedule</a>
       </div>
     </section>
   );
@@ -171,7 +166,7 @@ export default function Home() {
       </Helmet>
 
       <Nav />
-      <VacationBanner reserveSpace={false} />
+      <VacationBanner />
       <main>
         <Hero />
         <ProofStrip />

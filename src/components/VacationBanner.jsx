@@ -2,8 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
-// reserveSpace: hold room at the top of the page for the banner. Off on the
-// homepage, whose hero photo is meant to run under the bar.
+// reserveSpace: hold room at the top of the page for the banner (on by
+// default). The banner's height is also set as --banner-h, so the homepage
+// hero can shrink its photo to keep its first button on the first screen.
 export default function VacationBanner({ reserveSpace = true }) {
   const [bannerInfo, setBannerInfo] = useState(null);
   const [bannerHeight, setBannerHeight] = useState(0);
@@ -82,7 +83,10 @@ export default function VacationBanner({ reserveSpace = true }) {
               top: ${bannerHeight}px !important;
             }
             #mobile-menu {
-              top: ${bannerHeight + 72}px !important;
+              top: ${bannerHeight + 84}px !important;
+            }
+            :root {
+              --banner-h: ${bannerHeight}px;
             }
           `}</style>
           {reserveSpace && <div aria-hidden="true" style={{ height: bannerHeight }} />}
