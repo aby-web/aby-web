@@ -5,7 +5,8 @@ import { track } from '../lib/analytics';
 import { SATURDAY_PAGE, WHATSAPP_GROUP_URL, YORIGAM_URL } from '../data/classes';
 
 // The footer is where everything on the site can be found.
-// Five blocks: Practise with me, About, Connect, Where, Yorigam.
+// Four blocks: Practise with me, About, Connect, Yorigam (the "Where" block
+// was removed on 14 Dec 2026: it repeated the sentence under the logo).
 
 const linkClass = 'inline-flex items-center min-h-[36px] text-[15px] text-[#E5D5B7] hover:text-white transition-colors';
 const headingClass = 'text-xs uppercase tracking-[0.15em] text-[#C9A878] mb-3';
@@ -76,7 +77,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         {/* Phones: the two link lists sit side by side to keep the footer short. */}
         <div className="grid grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr] gap-x-8 sm:gap-x-10 gap-y-10 sm:gap-y-12 mb-10 sm:mb-12">
-          {/* Brand and where */}
+          {/* Brand: logo and one sentence on who and where */}
           <div className="col-span-2 lg:col-span-1">
             <img
               loading="lazy"
@@ -85,12 +86,8 @@ export default function Footer() {
               className="w-auto mb-5"
               style={{ height: '20px', filter: 'brightness(0) invert(1)' }}
             />
-            <p className="text-[15px] leading-relaxed text-[#E5D5B7] mb-6">
+            <p className="text-[15px] leading-relaxed text-[#E5D5B7] max-w-md">
               Ammar Bass is a yoga teacher in London. Private sessions in West Hampstead (NW6), a Saturday class in Marylebone, and weekly classes at HOME Wellness, BXR, Flo and Yogarise.
-            </p>
-            <h2 className={headingClass}>Where</h2>
-            <p className="text-[15px] leading-relaxed text-[#E5D5B7]">
-              Private studio in West Hampstead, London NW6. Saturday class in Marylebone.
             </p>
           </div>
 
