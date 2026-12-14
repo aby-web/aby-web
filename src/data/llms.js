@@ -75,7 +75,7 @@ export function llmsText({ events, today }) {
     '## More',
     '',
     `- About Ammar: ${SITE}/about`,
-    '- Training: 200-hour teacher training at Sivananda Kutir (2021); Rocket with David Kyle; alignment and assists with Stewart Gilchrist.',
+    '- Training: 200-hour teacher training at Sivananda Kutir (2021); Rocket with David Kyle; has assisted Stewart Gilchrist; ongoing study with his mentors, Stewart Gilchrist and Emi Tull.',
     `- Frequently asked questions: ${SITE}/faq`,
     `- Free full-length class videos: ${SITE}/practice`,
     '- Contact: ammar@ammarbass.com',

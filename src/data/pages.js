@@ -54,7 +54,7 @@ export const pages = [
   },
   {
     path: '/about',
-    updated: '2026-12-10',
+    updated: '2026-12-14',
     title: 'About Ammar Bass | London Yoga Teacher | Strength & Alignment Focus',
     description:
       'Vipassana meditation practitioner with a competitive swimming and powerlifting background. Teaching alignment-focused vinyasa across London, specialising in arm balances, inversions and biomechanics.',

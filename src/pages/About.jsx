@@ -13,8 +13,8 @@ import { YORIGAM_URL } from '../data/classes';
  * /about — who Ammar is, his training and where he teaches.
  *
  * The opening is the "New copy: About opening" from docs/site-review.md. The
- * training list uses only the names Ammar approved (21 Nov 2026). The lists
- * of studios come from the schedule and the past events on the site.
+ * training list is as Ammar corrected it on 14 Dec 2026. "Where I teach" lists
+ * only where he teaches now (the 'previously' line was removed 14 Dec 2026).
  *
  * Each fact appears once: the swimming, powerlifting and Vipassana background
  * is in the opening only (22 Nov 2026).
@@ -23,8 +23,8 @@ import { YORIGAM_URL } from '../data/classes';
 const TRAINING = [
   '200-hour teacher training at Sivananda Kutir in the Himalayas (2021)',
   'Rocket, with David Kyle',
-  'Alignment and assists, with Stewart Gilchrist, whose classes I assist',
-  'Ongoing study with Emi Tull, a Dharma teacher',
+  'Assisted Stewart Gilchrist in his classes',
+  'Ongoing study with my mentors, Stewart Gilchrist and Emi Tull',
 ];
 
 export default function About() {
@@ -114,11 +114,8 @@ export default function About() {
             <div>
               <p className={`${TEXT.eyebrow} mb-4`}>Teaching</p>
               <h2 className="text-3xl font-light text-[#1C1410] mb-6">Where I teach</h2>
-              <p className={`${TEXT.body} mb-4`}>
-                Every week: my own Saturday class in Marylebone, private sessions in my West Hampstead studio, and classes at HOME Wellness, BXR, Flo and Yogarise.
-              </p>
               <p className={TEXT.body}>
-                Previously, and as a guest: Indaba in Marylebone (to November 2026), Triyoga and MoreYoga in Camden, and Ikigai in Hong Kong.
+                Every week: my own Saturday class in Marylebone, private sessions in my West Hampstead studio, and classes at HOME Wellness, BXR, Flo and Yogarise.
               </p>
 
               {/* The one paragraph about Yorigam (the footer has the other mention). */}

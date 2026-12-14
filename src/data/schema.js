@@ -27,11 +27,10 @@ const STUDIOS = [
 
 const SIVANANDA = { '@type': 'Organization', name: 'Sivananda Kutir' };
 
-// Ammar's training, as approved for the About page (21 Nov 2026). Only the
-// Sivananda course is listed below as a credential; the other two are named
-// here and in `knowsAbout` as training, not as certificates.
+// Ammar's training, as he corrected it for the About page (14 Dec 2026). Only
+// the Sivananda course is listed below as a credential.
 export const TRAINING_SUMMARY =
-  'Trained at Sivananda Kutir (200-hour teacher training, 2021), in Rocket with David Kyle, and in alignment and assists with Stewart Gilchrist.';
+  'Trained at Sivananda Kutir (200-hour teacher training, 2021) and in Rocket with David Kyle; has assisted Stewart Gilchrist, and continues to study with his mentors Stewart Gilchrist and Emi Tull.';
 
 export const person = {
   '@type': 'Person',
