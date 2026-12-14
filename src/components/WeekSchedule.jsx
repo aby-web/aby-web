@@ -1,5 +1,5 @@
 import { weekByDay, nextClassDays, classParts, WEEK, shortDate, SATURDAY_PAGE, SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE, SATURDAY_START, saturdayWhere, SATURDAY_VENUE_NAME } from '../data/classes';
-import useToday from '../lib/useToday';
+import useToday, { useLondonNow } from '../lib/useToday';
 import { BTN, TEXT, btn } from './ui';
 
 // The weekly schedule, by day ("when can I come?"), with Ammar's own Saturday
@@ -27,7 +27,7 @@ export function SaturdayCard({ photo = true }) {
         />
       )}
       <div className={photo ? 'p-7 md:p-10' : 'p-6 md:p-8'}>
-        <p className={`${TEXT.eyebrowOnDark} mb-3`}>My own class</p>
+        <p className={`${TEXT.eyebrowOnDark} mb-3`}>My own class · 90 minutes</p>
         <h3 className="text-2xl md:text-3xl font-light mb-3">Saturday class in Marylebone</h3>
         <p className={`${TEXT.bodyOnDark} ${photo ? 'mb-1' : 'mb-5'}`}>
           Saturdays, 11:30–13:00{notStartedYet ? `, from ${shortDate(SATURDAY_START)}` : ''}. £{SATURDAY_PRICE} drop-in, or {SATURDAY_PACK_SIZE} classes for £{SATURDAY_PACK_PRICE}.
@@ -144,10 +144,10 @@ export function WeekByDay() {
 
 // The next three days with a class, for the homepage.
 export function NextClasses() {
-  const today = useToday();
+  const { today, time } = useLondonNow();
   return (
     <dl className="border-t border-[#C9B99A]">
-      {nextClassDays(today, 3).map(({ date, label, classes }) => (
+      {nextClassDays(today, 3, time).map(({ date, label, classes }) => (
         <div key={date} className={rowClass}>
           <dt className={dayClass}>{label}</dt>
           <dd>

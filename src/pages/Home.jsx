@@ -90,7 +90,7 @@ function Offers() {
           alt="Students resting in savasana at the end of class while Ammar sits at the front of the room"
           width="1086"
           height="724"
-          eyebrow="My own class"
+          eyebrow="My own class · 90 minutes"
           title="Saturday class"
           look={BTN.secondary}
           label="About the Saturday class"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { londonToday } from '../data/classes';
+import { londonToday, londonTime } from '../data/classes';
 
 // Today's date in London ('YYYY-MM-DD') for anything that changes by date:
 // the schedule's "From Sat 5 Dec" labels, the Saturday page's Indaba wording.
@@ -21,4 +21,22 @@ export default function useToday() {
     setToday(londonToday());
   }, []);
   return today;
+}
+
+// Today's date and the time in London: { today, time } with time 'HH:MM'.
+// Same pattern as useToday: the first render uses the build date and
+// '00:00' (so it matches the pre-rendered page, which lists all of that
+// day's classes), then switches to the real date and time once the page is
+// live, and updates every minute so a class drops off once it has started.
+export function useLondonNow() {
+  const [now, setNow] = useState(() => ({ today: initialToday(), time: '00:00' }));
+  useEffect(() => {
+    const tick = () => setNow({ today: londonToday(), time: londonTime() });
+    // Syncing with the clock once the page is live is the point of this hook.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    tick();
+    const id = setInterval(tick, 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
 }

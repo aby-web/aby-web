@@ -58,6 +58,8 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 - [x] **B11. Class times:** Done 14 Dec: Saturday at Flo is now 08:00 Experienced (75 min) and 09:30 Power (60 min), replacing 09:15 Power (75).
 - [x] **B12. Footer "Where" block removed, 14 Dec.** It repeated the sentence under the logo; that sentence is unchanged and the structured data still has the location.
 - [x] **B13. Homepage hero on phones, 14 Dec.** Photo runs behind the transparent menu bar again (solid on scroll and with the menu open); cropped in so Ammar is about 1.6 times larger, head just below the logo line, logo and menu over the concrete. Holds with the holiday notice (the bar and photo move down together; the photo shrinks to keep the first button on screen). Upright tablets (below 1024px) now use the same stacked layout, because at 768px the headline sat across him. Desktop unchanged.
+- [x] **B14. Next classes by the clock, 14 Dec.** The homepage list drops a class once it has started (London time, checked every minute) and leaves today out when nothing is left. Saturday labels now read "My own class · 90 minutes".
+- [ ] **B15. Private sessions card wording:** on hold until Ammar picks one; the original text stays.
 - [ ] **B9. Once there are Google reviews, show the star rating near the top of the homepage** (after C2).
 
 ## C. Off the site (you do these; Claude can draft text or check)

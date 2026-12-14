@@ -128,6 +128,11 @@ export function londonToday(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(now);
 }
 
+// The time in London as 'HH:MM' (24-hour), whatever the visitor's time zone.
+export function londonTime(now = new Date()) {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+}
+
 // Dates are formatted by hand, not with toLocaleDateString: the pages are
 // pre-rendered at build time and browsers format dates slightly differently
 // ("Sat 5 Dec" vs "Sat, 5 Dec"), which would make the built page and the
@@ -194,8 +199,11 @@ export function weekByDay(today = londonToday()) {
 // The next `count` days that have a class, starting today, for the homepage:
 // [{ date, label, classes }] with label "Mon 23 Nov" (always the date, never
 // "Today": the built page can be a day old before the browser refreshes it).
-// A class is listed on a date only if it is running by then.
-export function nextClassDays(today = londonToday(), count = 3) {
+// A class is listed on a date only if it is running by then. `time` is the
+// London time now ('HH:MM'): on today's date a class drops off once it has
+// started, and today is left out if nothing is still to come. '00:00' (the
+// default) keeps all of today's classes.
+export function nextClassDays(today = londonToday(), count = 3, time = '00:00') {
   const days = [];
   for (let i = 0; i < 21 && days.length < count; i++) {
     const d = new Date(today + 'T12:00:00Z');
@@ -203,7 +211,7 @@ export function nextClassDays(today = londonToday(), count = 3) {
     const date = d.toISOString().slice(0, 10);
     const weekday = WEEK[(d.getUTCDay() + 6) % 7];
     const classes = (weekByDay(date).find((w) => w.day === weekday)?.classes ?? []).filter(
-      (c) => !c.from || date >= c.from
+      (c) => (!c.from || date >= c.from) && (i > 0 || c.time.split('–')[0] > time)
     );
     if (classes.length > 0) days.push({ date, label: shortDate(date), classes });
   }
