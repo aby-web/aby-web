@@ -29,10 +29,26 @@ a[x-apple-data-detectors] {
   font: inherit !important;
 }
 
-/* Homepage hero photo on phones: the height left on the first screen after
-   the menu bar (84px), any holiday banner and the text block (26rem). */
-@media (max-width: 767px) {
+/* Homepage hero photo on phones and upright tablets (below 1024px). --h is
+   the photo's height: what is left on the first screen after any holiday banner and the text block (26rem),
+   kept between 240px and 480px. --p is the part below the 84px menu bar.
+   The image is sized from --p, not with object-cover, so the crop is the
+   same on every phone: Ammar (38% of the image's height, head at 30%, centred
+   at 49.7% across) fills three quarters of --p, with his head a little below
+   the bar. */
+@media (max-width: 1023px) {
   .hero-photo {
-    height: calc(100svh - 26rem - 84px - var(--banner-h, 0px));
+    --h: clamp(240px, calc(100svh - 26rem - var(--banner-h, 0px)), 480px);
+    --p: calc(var(--h) - 84px);
+    height: var(--h);
+  }
+  .hero-img {
+    inset: auto;
+    max-width: none;
+    object-fit: fill;
+    height: calc(var(--p) * 1.97);
+    width: calc(var(--p) * 2.955);
+    top: min(0px, calc(84px + var(--p) * 0.1 - var(--p) * 1.97 * 0.30));
+    left: calc(50% - var(--p) * 2.955 * 0.497);
   }
 }
