@@ -6,12 +6,12 @@
  */
 
 // When the prices below last changed; shown under the price list.
-export const PRICES_UPDATED = '2026-11-08';
+export const PRICES_UPDATED = '2026-12-22';
 
-export const PRICE_60 = 80;
+export const PRICE_60 = 85;
 export const PRICE_75 = 90;
 export const PACK_SIZE = 5;
-export const PACK_DISCOUNT = 15; // per cent
+export const PACK_DISCOUNT = 10; // per cent
 
 // The discovery call is 15 minutes. The Calendly event is a 15-minute event;
 // only its address still says "30min" (confirmed by Ammar, 21 Nov 2026).
@@ -28,6 +28,7 @@ export const pricing = [
   { label: '75-minute session', price: `£${PRICE_75}` },
   { label: `${PACK_SIZE}-session pack`, price: `${PACK_DISCOUNT}% off, pre-paid, no expiry` },
   { label: 'Online', price: 'Same prices' },
+  { label: 'Home visit', price: 'Same prices + travel fee (varies by distance)' },
   { label: 'Small group (friends or colleagues)', price: 'Price on request' },
   { label: 'Discovery call', price: 'Free — 15 min' },
 ];

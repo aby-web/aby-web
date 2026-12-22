@@ -64,7 +64,7 @@ export const pages = [
   },
   {
     path: '/private-sessions',
-    updated: '2026-12-10',
+    updated: '2026-12-22',
     title: 'Private Yoga Sessions in West Hampstead | Ammar Bass',
     description:
       'One-to-one yoga in West Hampstead, London. Build strong foundations or work towards handstands and arm balances — sessions designed around you. Free 15-min discovery call.',
