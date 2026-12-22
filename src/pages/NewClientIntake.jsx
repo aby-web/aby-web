@@ -4,6 +4,7 @@ import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import { honeypotProps, useFormTimer } from '../lib/botCheck';
 import { track } from '../lib/analytics';
+import { HOME_VISIT_FROM } from '../data/privateSessions';
 
 // Posts to this site's own Supabase project, like the other forms. The
 // new-client-intake function does the validation and bot checks and holds
@@ -27,7 +28,7 @@ const FORMAT_OPTIONS = [
 const LOCATION_TEXT = {
   studio: "My loft studio in West Hampstead, NW6, a few minutes from West Hampstead station. I'll send you the full address when I confirm your first session. Mats and props are provided.",
   online: "I'll send you the details for joining before your session. Find a quiet spot with room for a mat, and set your phone or laptop up so I can see your whole body.",
-  home: "I'll come to you. You'll need enough room to lie down with your arms stretched out. Same prices as the studio; a travel fee may apply depending on where you are, and I'll confirm it before we book.",
+  home: `I'll come to you. You'll need enough room to lie down with your arms stretched out. Home visits are from £${HOME_VISIT_FROM} extra, depending on where you are, and I'll confirm the amount before we book.`,
 };
 
 const inputClass =
@@ -232,7 +233,7 @@ export default function NewClientIntake() {
                   <div>
                     <label htmlFor="home_area" className="block text-base text-[#1C1410] mb-1">Your area or postcode</label>
                     <input id="home_area" type="text" name="home_area" value={form.home_area} onChange={handleChange} maxLength={200} className={inputClass} placeholder="e.g. NW3, or Kilburn" />
-                    <p className="text-xs text-[#785E3D] mt-1">So I can let you know about any travel fee. No need for your full address yet.</p>
+                    <p className="text-xs text-[#785E3D] mt-1">So I can let you know the home visit fee. No need for your full address yet.</p>
                   </div>
                 )}
 

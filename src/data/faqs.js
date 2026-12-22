@@ -1,4 +1,4 @@
-import { priceSummary, PACK_SIZE } from './privateSessions';
+import { priceSummary, PACK_SIZE, HOME_VISIT_FROM } from './privateSessions';
 import { SATURDAY_PRICE, SATURDAY_PACK_SIZE, SATURDAY_PACK_PRICE } from './classes';
 
 const saturdayPrices = `£${SATURDAY_PRICE} drop-in, or ${SATURDAY_PACK_SIZE} classes for £${SATURDAY_PACK_PRICE} with no expiry`;
@@ -98,7 +98,7 @@ export const privateFaqs = [
     questions: [
       {
         q: 'How much do private sessions cost?',
-        a: `Private sessions are ${priceSummary}. Online sessions are the same price, and at-home sessions are too, though a travel fee may apply. Small groups are priced on request, and the 15-minute discovery call is free.`,
+        a: `Private sessions are ${priceSummary}. Online sessions are the same price, and home visits are from £${HOME_VISIT_FROM} extra, depending on where you are. Small groups are priced on request, and the 15-minute discovery call is free.`,
       },
       {
         q: 'Where do private sessions take place?',

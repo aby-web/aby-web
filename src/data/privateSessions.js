@@ -12,6 +12,7 @@ export const PRICE_60 = 85;
 export const PRICE_75 = 90;
 export const PACK_SIZE = 5;
 export const PACK_DISCOUNT = 10; // per cent
+export const HOME_VISIT_FROM = 10; // pounds extra for a home visit, depending on distance
 
 // The discovery call is 15 minutes. The Calendly event is a 15-minute event;
 // only its address still says "30min" (confirmed by Ammar, 21 Nov 2026).
@@ -28,7 +29,7 @@ export const pricing = [
   { label: '75-minute session', price: `£${PRICE_75}` },
   { label: `${PACK_SIZE}-session pack`, price: `${PACK_DISCOUNT}% off, pre-paid, no expiry` },
   { label: 'Online', price: 'Same prices' },
-  { label: 'Home visit', price: 'Same prices + travel fee (varies by distance)' },
+  { label: 'Home visit', price: `From £${HOME_VISIT_FROM} extra` },
   { label: 'Small group (friends or colleagues)', price: 'Price on request' },
   { label: 'Discovery call', price: 'Free — 15 min' },
 ];
@@ -56,6 +57,6 @@ export const formats = [
   },
   {
     name: 'At your home',
-    text: 'I come to you, as long as you have room for a mat. Same prices; a travel fee may apply depending on where you are.',
+    text: `I come to you, as long as you have room for a mat. Home visits are from £${HOME_VISIT_FROM} extra, depending on where you are.`,
   },
 ];

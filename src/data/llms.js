@@ -9,7 +9,7 @@
  */
 import { SITE } from './pages';
 import { eventLink } from './eventExtras';
-import { PRICE_60, PRICE_75, PACK_SIZE, PACK_DISCOUNT } from './privateSessions';
+import { PRICE_60, PRICE_75, PACK_SIZE, PACK_DISCOUNT, HOME_VISIT_FROM } from './privateSessions';
 import {
   SATURDAY_PAGE,
   SATURDAY_PRICE,
@@ -37,8 +37,8 @@ export function llmsText({ events, today }) {
     '',
     '## Private yoga sessions',
     '',
-    '- Where: a private loft studio in West Hampstead, London NW6, about 15 minutes\' walk from West Hampstead station, with free parking. Also online, or at your home (a travel fee may apply).',
-    `- Prices: £${PRICE_60} for 60 minutes, £${PRICE_75} for 75 minutes. ${PACK_DISCOUNT}% off a pre-paid pack of ${PACK_SIZE} sessions. Online sessions are the same price. Small groups of friends or colleagues: price on request.`,
+    `- Where: a private loft studio in West Hampstead, London NW6, about 15 minutes' walk from West Hampstead station, with free parking. Also online, or at your home (from £${HOME_VISIT_FROM} extra, depending on distance).`,
+    `- Prices: £${PRICE_60} for 60 minutes, £${PRICE_75} for 75 minutes. ${PACK_DISCOUNT}% off a pre-paid pack of ${PACK_SIZE} sessions. Online sessions are the same price. Home visits are from £${HOME_VISIT_FROM} extra. Small groups of friends or colleagues: price on request.`,
     '- Who they are for: complete beginners are welcome, and a private session is the recommended place to start. Also for people working towards handstands, arm balances or other specific skills.',
     '- How to book: start with a free 15-minute discovery call, booked from the private sessions page.',
     `- Details, how it works and booking: ${SITE}/private-sessions`,
