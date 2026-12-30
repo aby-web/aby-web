@@ -18,11 +18,13 @@ import { eventPath } from '../lib/events';
 export const NORFOLK_SLUG = 'spring-yoga-immersion-may-2027';
 
 export const EVENT_EXTRAS = {
-  // Norfolk retreat, 6–9 May 2027. When it sells out, set booked to 10: the
-  // cards and the retreat page then say "Sold out" and the Book buttons go.
+  // Norfolk retreat, 6–9 May 2027. Sold out on 30 December 2026: the cards
+  // and the retreat page say "Sold out" and have no Book button. If a place
+  // comes free, the wording in NorfolkRetreat.jsx, pages.js and llms.js is
+  // written by hand and needs changing as well as `booked`.
   [NORFOLK_SLUG]: {
     places: 10,
-    booked: 9,
+    booked: 10,
     page: '/norfolk-retreat',
     bookUrl: 'https://yorigam.com/book/0598a6673f16f55fa16313fc144b9453',
   },

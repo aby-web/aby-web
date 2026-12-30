@@ -12,34 +12,19 @@ import { EVENT_EXTRAS, NORFOLK_SLUG } from '../data/eventExtras';
 // so they top out around 400–1360px wide; swap in the originals if they turn up.
 
 const IMG = '/images/norfolk-2027';
-// Places and the booking link are set in src/data/eventExtras.js (one place
+// The number of places is set in src/data/eventExtras.js (one place
 // for the retreat page, the homepage card and /events).
-const { places: PLACES, booked: BOOKED, bookUrl: BOOK_URL } = EVENT_EXTRAS[NORFOLK_SLUG];
+const { places: PLACES } = EVENT_EXTRAS[NORFOLK_SLUG];
 
 const DESCRIPTION =
-  'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. One place left.';
+  'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. Sold out.';
 
-// The one place still free (December 2026). The other rooms are full.
-const LAST_SPOT = 'Last spot: 1 bed in a twin shared room with ensuite, £825';
-
-// "10 places" struck through, then how many are booked and left.
-const PlacesLine = ({ dark = false }) => (
-  <>
-    <s className={dark ? 'text-[#B8A584]' : 'text-[#5C4A36]'}>{PLACES} places</s>{' '}
-    {BOOKED} booked · {PLACES - BOOKED} left
-  </>
-);
-
-// A row of dots, one per place: filled for booked, an open ring for the place still free.
-const PlacesDots = ({ dark = false }) => (
-  <span role="img" aria-label={`${BOOKED} of ${PLACES} places booked, ${PLACES - BOOKED} left`} className="flex gap-1.5">
-    {Array.from({ length: PLACES }, (_, i) =>
-      i < BOOKED ? (
-        <span key={i} className={`w-3 h-3 rounded-full ${dark ? 'bg-[#C9A878]' : 'bg-[#785E3D]'}`} />
-      ) : (
-        <span key={i} className={`w-3 h-3 rounded-full border-2 ${dark ? 'border-[#F4EFE6]' : 'border-[#1C1410]'}`} />
-      )
-    )}
+// A row of filled dots, one per place booked.
+const PlacesDots = () => (
+  <span role="img" aria-label={`All ${PLACES} places booked`} className="flex gap-1.5">
+    {Array.from({ length: PLACES }, (_, i) => (
+      <span key={i} className="w-3 h-3 rounded-full bg-[#C9A878]" />
+    ))}
   </span>
 );
 
@@ -92,7 +77,7 @@ const house = [
 const rooms = [
   { name: 'Triple', detail: '3 single beds, shared bathroom', price: '£625', unit: 'pp', full: true },
   { name: 'Twin', detail: '2 single beds, shared bathroom', price: '£725', unit: 'pp', full: true },
-  { name: 'Ensuite twin', detail: 'Your own shower room, shared with one other guest', price: '£825', unit: 'pp', note: '1 bed left', highlight: true },
+  { name: 'Ensuite twin', detail: 'Your own shower room, shared with one other guest', price: '£825', unit: 'pp', full: true },
   { name: 'The Cabin', detail: 'Private garden cabin, king bed, ensuite · for 1 or 2', price: '£1,195', unit: 'for one', full: true },
 ];
 
@@ -144,10 +129,9 @@ export default function NorfolkRetreat() {
             ],
             "offers": {
               "@type": "Offer",
-              "name": "1 bed in a twin shared room with ensuite",
               "price": "825",
               "priceCurrency": "GBP",
-              "availability": "https://schema.org/LimitedAvailability",
+              "availability": "https://schema.org/SoldOut",
               "validFrom": NORFOLK_BOOKINGS_OPENED,
               "url": "https://ammarbass.com/norfolk-retreat"
             }
@@ -177,7 +161,7 @@ export default function NorfolkRetreat() {
             {[
               ['6–9 May 2027', 'Thursday to Sunday, 3 nights'],
               ['Norfolk, UK', '2 hours away from London'],
-              ['£825', 'Last bed: ensuite twin'],
+              ['Sold out', `All ${PLACES} places are booked`],
             ].map(([head, sub]) => (
               <div key={head} className="border-t border-[#1C1410]/70 pt-3">
                 <p className="text-lg text-[#1C1410]">{head}</p>
@@ -193,12 +177,11 @@ export default function NorfolkRetreat() {
           <div className="bg-[#1C1410] rounded-lg p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#C9A878] mb-3">6–9 May 2027 · Norfolk</p>
-              <p className="text-[17px] text-[#F4EFE6] mb-2"><PlacesLine dark /></p>
-              <div className="mb-4"><PlacesDots dark /></div>
-              <p className="text-xl md:text-2xl font-light text-[#F4EFE6] leading-snug">{LAST_SPOT}</p>
+              <p className="text-xl md:text-2xl font-light text-[#F4EFE6] leading-snug mb-3">Sold out</p>
+              <PlacesDots />
             </div>
-            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className={`${btn('primaryOnDark')} shrink-0`}>
-              Book the last place
+            <a href="/join" className={`${btn('primaryOnDark')} shrink-0`}>
+              Hear about future retreats
             </a>
           </div>
         </div>
@@ -291,7 +274,7 @@ export default function NorfolkRetreat() {
             <p>
               Nourishing, seasonal food made with care by a former professional chef: homemade granola and snacks, generous brunches, and long shared dinners around one table.
             </p>
-            <p>Vegetarian, with vegan options. Tell us about any dietary needs when you book.</p>
+            <p>Vegetarian, with vegan options. If you're coming, tell us about any dietary needs.</p>
           </div>
           <div className="grid grid-cols-3 gap-2 md:gap-4">
             {food.map(([name, alt]) => (
@@ -318,14 +301,14 @@ export default function NorfolkRetreat() {
         </div>
       </section>
 
-      {/* Rooms and prices */}
+      {/* Rooms (all full, so no prices are shown) */}
       <section className="px-6 md:px-12 py-20">
         <div className="max-w-3xl mx-auto">
-          <Eyebrow>Rooms and prices</Eyebrow>
+          <Eyebrow>Rooms</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-6 pb-4 border-b border-[#1C1410]">
             Three nights, everything included
           </h2>
-          <div className="divide-y divide-[#C9B99A] border-b border-[#C9B99A] mb-4">
+          <div className="divide-y divide-[#C9B99A] border-b border-[#C9B99A] mb-8">
             {rooms.map((r) => (
               <div key={r.name} className="flex justify-between items-start gap-6 py-5">
                 <div>
@@ -343,7 +326,6 @@ export default function NorfolkRetreat() {
               </div>
             ))}
           </div>
-          <p className="text-base text-[#5C4A36] mb-8">You'll share the room with one other guest.</p>
           <div className="bg-white border border-[#C9B99A] rounded-lg p-6">
             <p className="text-[#1C1410] font-medium mb-3">Included</p>
             <ul className="space-y-2 mb-5">
@@ -360,29 +342,18 @@ export default function NorfolkRetreat() {
         </div>
       </section>
 
-      {/* Book */}
+      {/* Sold out */}
       <section id="book" className="bg-[#EAE0CF] px-6 md:px-12 py-20 scroll-mt-20">
         <div className="max-w-3xl mx-auto">
-          <Eyebrow>Book</Eyebrow>
-          <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-6">How to book your place</h2>
-          <ol className="border-t border-[#1C1410] mb-6">
-            {[
-              <>Choose the ensuite twin on the booking page.</>,
-              <>Pay a <strong className="font-medium text-[#1C1410]">£300 deposit</strong> by bank transfer to hold your place.</>,
-              <>Pay the balance by <strong className="font-medium text-[#1C1410]">31 March 2027</strong>. Payment plans possible.</>,
-            ].map((step, i) => (
-              <li key={i} className="flex gap-6 py-5 border-b border-[#1C1410]/70">
-                <span className="text-2xl font-light text-[#785E3D] w-6 shrink-0">{i + 1}</span>
-                <span className="text-[17px] text-[#5C4A36] leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="bg-[#F4EFE6] rounded-lg p-5 mb-10 text-[17px] text-[#5C4A36]">
-            <strong className="font-medium text-[#1C1410]">{LAST_SPOT}.</strong> The deposit is non-refundable.
+          <Eyebrow>Sold out</Eyebrow>
+          <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-6">All {PLACES} places are booked</h2>
+          <p className="text-[17px] text-[#5C4A36] leading-relaxed mb-8">
+            Thank you to everyone who is joining us. To hear about future events and retreats, join the mailing list: one email a month.
+          </p>
+          <a href="/join" className={`${btn('primary')} mb-10`}>Join the mailing list</a>
+          <div className="bg-[#F4EFE6] rounded-lg p-5 mb-16 text-[17px] text-[#5C4A36]">
+            <strong className="font-medium text-[#1C1410]">Already booked?</strong> The balance is due by <strong className="font-medium text-[#1C1410]">31 March 2027</strong>. Payment plans possible. The deposit is non-refundable.
           </div>
-          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-4 rounded-full bg-[#1C1410] text-[#F4EFE6] hover:bg-[#2A1E16] transition-colors text-sm uppercase tracking-wide mb-16">
-            Book the last place
-          </a>
 
           <Eyebrow>Who's teaching</Eyebrow>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">

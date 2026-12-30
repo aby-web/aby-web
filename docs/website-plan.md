@@ -50,9 +50,8 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 - [x] **B5. Search data:** Checked 9 Dec: studios, training and prices match the site; the Saturday 5-class pack was added.
 - [ ] **B6. Handstand coaching page** (`/handstand-coaching`, planned in `SEO_TASKS.md` Phase 4
       and in the review as "a new page, later"). **Paused by Ammar, 10 Dec.**
-- [ ] **B7. Once Norfolk sells out:** swap the strip to "Sold out", keep the page as a
-      past-event page after May. Announce the next retreat only when you say so.
-      Places now live in `src/data/eventExtras.js` (`places`, `booked`): set `booked: 10` and every card, `/events` and the retreat page say "Sold out" and the Book buttons go. "One place left" is still written by hand in `NorfolkRetreat.jsx`, `pages.js` (search description) and `llms.js`: change those too.
+- [x] **B7. Norfolk sold out (30 Dec).** Every card, `/events`, the retreat page, its search text and `llms.txt` say "Sold out"; the Book buttons are gone and the retreat page points to the mailing list.
+- [ ] **B7b. After 9 May 2027:** turn `/norfolk-retreat` into a past-event page. Announce the next retreat only when you say so.
 - [x] **B17. Events one tap from the homepage (14 Dec).** "Coming up" sits straight after the two offer cards, as cards with date, place, status and price, a Book button and Details. `/events` shows the same on each upcoming card; past events are a short list. Event pages show price and Book before the photo. `/events/spring-yoga-immersion-may-2027` redirects permanently (308) to `/norfolk-retreat`, the one retreat page.
 
 - [x] **B18. About accuracy (14 Dec).** "Previously, and as a guest" line removed (Where I teach = current places only). Where I trained: classical hatha yoga teacher training at Sivananda Kutir in the Himalayas; Rocket with David Kyle; alignment and assists with Stewart Gilchrist; then "I'm still a student…" with no names. No claim that he assists Stewart now, no named ongoing mentors (structured data, llms.txt and /cv match). The Ikigai Hong Kong event stays: a smaller event did run.

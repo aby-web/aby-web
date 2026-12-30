@@ -36,7 +36,7 @@ export default function Bootcamp() {
             href="/norfolk-retreat"
             className="inline-flex items-center justify-center min-h-[48px] px-7 bg-[#F4EFE6] text-[#1C1410] rounded-full hover:bg-white transition-colors text-sm uppercase tracking-wide"
           >
-            Next retreat: Norfolk, May 2027
+            Next retreat: Norfolk, May 2027 (sold out)
           </a>
         </div>
       </section>
@@ -250,7 +250,7 @@ export default function Bootcamp() {
           <p className="text-xs uppercase tracking-[0.2em] text-white/90 mb-4">This bootcamp has taken place</p>
           <h2 className="text-4xl md:text-5xl font-light text-white mb-6">Next: Spring Yoga Immersion, Norfolk</h2>
           <p className="text-[17px] text-white mb-10">
-            Three nights near Norwich with Ina and Ammar, 6–9 May 2027.
+            Three nights near Norwich with Ina and Ammar, 6–9 May 2027. Now sold out.
           </p>
           <a
             href="/norfolk-retreat"
