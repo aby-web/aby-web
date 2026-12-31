@@ -44,7 +44,7 @@ Norfolk "last spot" with 9 of 10 booked and Scott's Superprof review (9 Dec).
 ## B. Claude can do now
 
 - [x] **B1. Let Claude edit events from this chat.** Done 9 Dec: you approve each database write in this chat.
-- [x] **B2. Retreat price in the database.** Set to £825 on 9 Dec, matching the retreat page.
+- [x] **B2. Retreat price in the database.** Set to £825 on 9 Dec, then the site went back to the full range, £625 to £1,195, on 31 Dec after it sold out (set in `src/data/eventExtras.js`; the database row still says £825).
 - [x] **B3. Wording promises in the FAQ and private sessions:** Done 9 Dec: the FAQ no longer promises 8–12 or 10–15 sessions.
 - [x] **B4. "Last updated" dates** Done 9 Dec: /schedule shows its last-updated date (`SCHEDULE_UPDATED` in classes.js) and the private prices show theirs (`PRICES_UPDATED` in privateSessions.js). Change them by hand when those change.
 - [x] **B5. Search data:** Checked 9 Dec: studios, training and prices match the site; the Saturday 5-class pack was added.

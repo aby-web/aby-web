@@ -1,16 +1,15 @@
 import { longDate } from '../data/classes';
-import { eventPriceText } from '../lib/events';
-import { eventBookUrl, eventLink, eventStatus } from '../data/eventExtras';
+import { eventBookUrl, eventLink, eventPrice, eventStatus } from '../data/eventExtras';
 import { btn } from './ui';
 
 // One upcoming event, with everything needed to decide: date, title, place,
-// price and status ("1 place left · £825"), a Book button straight to the
+// price and status ("1 place left · £30"), a Book button straight to the
 // booking page and a Details link. Used on the homepage and on /events.
 // `photo` adds the event's photo across the top (on /events).
 export default function EventCard({ event, photo = false }) {
   const details = eventLink(event);
   const book = eventBookUrl(event);
-  const price = eventPriceText(event);
+  const price = eventPrice(event);
   const status = eventStatus(event);
   return (
     <article className="flex flex-col bg-[#F4EFE6] border border-[#C9B99A] rounded-lg overflow-hidden">

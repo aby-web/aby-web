@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { personRef } from '../data/schema';
 import { NORFOLK_BOOKINGS_OPENED } from '../data/bookingsOpened';
 import { btn } from '../components/ui';
+import { eventPriceText } from '../lib/events';
 import { EVENT_EXTRAS, NORFOLK_SLUG } from '../data/eventExtras';
 
 // Spring Yoga Immersion 2027, from the pre-launch brochure (Google Drive:
@@ -14,7 +15,8 @@ import { EVENT_EXTRAS, NORFOLK_SLUG } from '../data/eventExtras';
 const IMG = '/images/norfolk-2027';
 // The number of places is set in src/data/eventExtras.js (one place
 // for the retreat page, the homepage card and /events).
-const { places: PLACES } = EVENT_EXTRAS[NORFOLK_SLUG];
+const { places: PLACES, price: PRICE_LOW, price_high: PRICE_HIGH } = EVENT_EXTRAS[NORFOLK_SLUG];
+const PRICE_RANGE = eventPriceText({ price: PRICE_LOW, price_high: PRICE_HIGH });
 
 const DESCRIPTION =
   'A three-night yoga retreat near Norwich, 6–9 May 2027, with Ina and Ammar. 11 hours of practice, home-cooked vegetarian food, sauna, ice bath and hot tub. Sold out.';
@@ -128,8 +130,9 @@ export default function NorfolkRetreat() {
               { "@type": "Person", "name": "Ammar Bass" }
             ],
             "offers": {
-              "@type": "Offer",
-              "price": "825",
+              "@type": "AggregateOffer",
+              "lowPrice": String(PRICE_LOW),
+              "highPrice": String(PRICE_HIGH),
               "priceCurrency": "GBP",
               "availability": "https://schema.org/SoldOut",
               "validFrom": NORFOLK_BOOKINGS_OPENED,
@@ -161,7 +164,7 @@ export default function NorfolkRetreat() {
             {[
               ['6–9 May 2027', 'Thursday to Sunday, 3 nights'],
               ['Norfolk, UK', '2 hours away from London'],
-              ['Sold out', `All ${PLACES} places are booked`],
+              ['Sold out', `All ${PLACES} places are booked. Prices were ${PRICE_RANGE}`],
             ].map(([head, sub]) => (
               <div key={head} className="border-t border-[#1C1410]/70 pt-3">
                 <p className="text-lg text-[#1C1410]">{head}</p>
@@ -301,10 +304,10 @@ export default function NorfolkRetreat() {
         </div>
       </section>
 
-      {/* Rooms (all full, so no prices are shown) */}
+      {/* Rooms and prices. All full; prices stay so people can see what a retreat costs. */}
       <section className="px-6 md:px-12 py-20">
         <div className="max-w-3xl mx-auto">
-          <Eyebrow>Rooms</Eyebrow>
+          <Eyebrow>Rooms and prices</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-light text-[#1C1410] mb-6 pb-4 border-b border-[#1C1410]">
             Three nights, everything included
           </h2>
@@ -316,11 +319,8 @@ export default function NorfolkRetreat() {
                   <p className="text-[17px] text-[#5C4A36]">{r.detail}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  {r.full ? (
-                    <p className="text-lg text-[#5C4A36]">Full</p>
-                  ) : (
-                    <p className="text-xl text-[#1C1410]">{r.price} <span className="text-base text-[#5C4A36]">{r.unit}</span></p>
-                  )}
+                  <p className="text-xl text-[#1C1410]">{r.price} <span className="text-base text-[#5C4A36]">{r.unit}</span></p>
+                  {r.full && <p className="text-base text-[#5C4A36]">Full</p>}
                   {r.note && <p className="text-base font-medium text-[#785E3D]">{r.note}</p>}
                 </div>
               </div>

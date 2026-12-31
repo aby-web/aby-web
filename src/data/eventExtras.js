@@ -12,8 +12,10 @@
  *                    there is one page for the event.
  *   bookUrl        – where "Book" goes, when the event's booking link in the
  *                    database points at a page on this site.
+ *   price, price_high – shown instead of the event's price in the database
+ *                    (/admin > Events). Leave both out to use the database's.
  */
-import { eventPath } from '../lib/events';
+import { eventPath, eventPriceText } from '../lib/events';
 
 export const NORFOLK_SLUG = 'spring-yoga-immersion-may-2027';
 
@@ -25,6 +27,9 @@ export const EVENT_EXTRAS = {
   [NORFOLK_SLUG]: {
     places: 10,
     booked: 10,
+    // The full range across the rooms, not only the last bed's £825.
+    price: 625,
+    price_high: 1195,
     page: '/norfolk-retreat',
     bookUrl: 'https://yorigam.com/book/0598a6673f16f55fa16313fc144b9453',
   },
@@ -36,6 +41,12 @@ const extras = (event) => EVENT_EXTRAS[event?.slug] || {};
 export function placesLeft(event) {
   const { places, booked } = extras(event);
   return places == null || booked == null ? null : Math.max(0, places - booked);
+}
+
+// "£30", "£625 to £1,195", or null.
+export function eventPrice(event) {
+  const { price, price_high } = extras(event);
+  return eventPriceText(price == null ? event : { price, price_high });
 }
 
 export const isSoldOut = (event) => placesLeft(event) === 0;
